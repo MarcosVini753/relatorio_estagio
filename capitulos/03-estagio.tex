@@ -16,40 +16,13 @@ A Biblioteca Central Ruy Alberto Costa Lins integra a estrutura da Universidade 
 
 \begin{figure}[htbp]
   \centering
-  \resizebox{0.83\linewidth}{!}{%
-    \begin{tikzpicture}[
-      node distance=0.8cm,
-      org/.style={
-        draw,
-        rectangle,
-        rounded corners=1pt,
-        align=center,
-        text width=7.4cm,
-        minimum height=1.05cm,
-        inner sep=6pt,
-        font=\normalsize
-      },
-      ambiente/.style={org,dashed},
-      vinculo/.style={-{Stealth[length=2.5mm]},thick}
-    ]
-      \node[org] (ufac) {\textbf{Universidade Federal do Acre (UFAC)}};
-      \node[org,below=of ufac] (reitoria) {Reitoria / Vice-Reitoria};
-      \node[org,below=of reitoria] (orgaos) {Órgãos Suplementares};
-      \node[org,below=of orgaos] (biblioteca) {\textbf{Biblioteca Central Ruy Alberto Costa Lins}};
-      \node[ambiente,below=of biblioteca] (sala) {Sala de Informática};
-
-      \draw[vinculo] (ufac) -- (reitoria);
-      \draw[vinculo] (reitoria) -- (orgaos);
-      \draw[vinculo] (orgaos) -- (biblioteca);
-      \draw[vinculo,dashed] (biblioteca) -- (sala);
-    \end{tikzpicture}%
-  }
+  \includegraphics[width=0.72\linewidth,keepaspectratio]{figuras/organograma.png}
   \caption{Recorte da estrutura da UFAC com destaque para a Biblioteca Central e o ambiente do estágio}
   \label{fig:organograma-biblioteca}
   \par\smallskip
   {\footnotesize Fonte: adaptado do organograma geral da UFAC fornecido para este relatório.}
   \par\smallskip
-  {\footnotesize Nota: a ligação tracejada identifica o ambiente do estágio e não pressupõe uma unidade administrativa formal independente.}
+  {\footnotesize Nota: a caixa de contorno tracejado identifica o ambiente do estágio e não pressupõe uma unidade administrativa formal independente.}
 \end{figure}
 
 O recorte indica a posição da Biblioteca Central na estrutura universitária e destaca a Sala de Informática como local específico das atividades desenvolvidas. Não foram incluídas subdivisões administrativas internas da biblioteca, pois o organograma geral consultado não apresenta esse nível de detalhamento.
