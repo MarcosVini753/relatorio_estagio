@@ -46,7 +46,7 @@ pdflatex -shell-escape main.tex
 5. Preencher os placeholders de aprovação (data e banca), dedicatória, agradecimentos, epígrafe, resumo, abstract e palavras-chave em `pre-textuais.tex`.
 6. Revisar as listas automáticas de figuras, quadros e tabelas quando houver elementos com legendas nos capítulos.
 
-**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. Confirmar quando o login passou a integrar o produto em relação ao período formal do estágio.
+**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. O commit que substituiu a seleção de perfil foi registrado em 29/09/2026 (`c13e167`). Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
 
 ## Elementos antes do sumário
 

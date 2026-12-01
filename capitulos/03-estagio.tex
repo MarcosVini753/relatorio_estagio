@@ -35,9 +35,10 @@ O trabalho iniciou-se com a identificação das necessidades do setor e prossegu
 
 Na etapa inicial, foram examinados dois documentos empregados no controle da Sala de Informática: a ficha preenchida pelos usuários e o documento de acompanhamento quantitativo. A ficha reúne informações como matrícula, curso, número do computador e horários de entrada e saída. O documento de quantitativos reúne os atendimentos por dia e turno, permitindo acompanhar os totais do período.
 
-A análise desses documentos ajudou a definir quais informações o sistema precisaria registrar e quais relatórios deveriam ser disponibilizados. A partir dessa necessidade, o escopo foi ampliado para incluir recursos de reserva, acompanhamento das sessões e controle dos equipamentos.
+A análise desses documentos ajudou a definir quais informações o sistema precisaria registrar e quais relatórios deveriam ser disponibilizados. Além do registro dos atendimentos e da geração dos relatórios, foram definidos recursos de reserva, acompanhamento das sessões e controle dos equipamentos.
 
-\evidenciapendente{modelo da ficha de controle de usuários e exemplo do quantitativo de atendimento de 2025, sem dados pessoais; fontes também disponíveis em docs/ficha\_uso.png e docs/relatorio\_uso.png no repositório do sistema}
+% Fontes no repositório do sistema: docs/ficha_uso.png e docs/relatorio_uso.png.
+\evidenciapendente{ficha de controle de usuários em branco e exemplo do quantitativo de atendimento}
 
 \subsection{Levantamento e especificação de requisitos}
 
@@ -53,21 +54,26 @@ Foram elaborados diagramas de casos de uso e de atividades para representar os t
 
 Uma das decisões de modelagem foi separar a sessão de uso da alocação do computador. Assim, uma troca de equipamento pode ser registrada sem criar outro atendimento para a mesma visita. Também foram representadas as reservas, as ocorrências, os turnos e o calendário de funcionamento.
 
-\evidenciapendente{diagramas de casos de uso dos três perfis e diagrama de atividades de consulta e agendamento, disponíveis em docs/diagrams do repositório do sistema}
+% Fontes: docs/diagrams/casos-de-uso/{usuario,monitor-da-sala,supervisor}.puml
+% e docs/diagrams/atividades/01-usuario-consultar-e-agendar.puml.
+\evidenciapendente{diagramas de casos de uso e de atividades de consulta e agendamento}
 
-\evidenciapendente{modelo de domínio ou diagrama de classes simplificado, a partir de docs/architecture/02-modelo-de-dominio.md e dos modelos implementados}
+% Fonte: docs/architecture/02-modelo-de-dominio.md e modelos implementados.
+\evidenciapendente{modelo de domínio ou diagrama de classes simplificado}
 
 \subsection{Prototipação}
 
 Antes de concluir as interfaces, foram desenvolvidos protótipos para representar a consulta de disponibilidade, a seleção de horários e as áreas de acompanhamento da equipe. Esses artefatos serviram de referência para organizar a navegação e as ações dos usuários. As interfaces foram posteriormente adaptadas às regras implementadas no backend.
 
-\evidenciapendente{capturas dos protótipos de consulta e reserva e da área de acompanhamento; consultar docs/product/06-prototipo.md}
+% Fonte: docs/product/06-prototipo.md.
+\evidenciapendente{capturas dos protótipos de consulta e reserva e da área de acompanhamento}
 
 \subsection{Arquitetura e implementação do sistema}
 
 A implementação começou com a preparação do ambiente de desenvolvimento, a definição dos modelos de dados e a organização da aplicação em módulos Django. O PostgreSQL foi utilizado para armazenar os registros. A estrutura do backend permitiu reunir as regras de negócio em serviços compartilhados pelas páginas web e pelas APIs.
 
-\evidenciapendente{diagrama de arquitetura, com navegador, camada de apresentação, backend e banco de dados; consultar docs/architecture}
+% Fonte: docs/architecture/00-visao-geral.md.
+\evidenciapendente{diagrama de arquitetura da aplicação}
 
 As primeiras operações desenvolvidas compreenderam a disponibilidade dos computadores, as reservas e o registro de entrada e saída. Em seguida, foram incorporadas as trocas de equipamento, o registro de problemas e a alteração de estados operacionais. Um computador em manutenção ou inativo deixa de ser oferecido para uso, e as reservas e sessões afetadas são tratadas pelo sistema.
 
@@ -75,7 +81,7 @@ O calendário operacional e os turnos foram implementados separadamente, pois os
 
 Com as operações do backend definidas, foram construídas as interfaces com Django Templates, HTMX, Alpine.js e Tailwind CSS. A navegação foi organizada conforme as tarefas de cada perfil, com ajustes para utilização em computadores e dispositivos móveis.
 
-Na versão mais recente considerada neste relatório, o acesso é realizado por CPF ou matrícula e senha, com autenticação por sessão do Django. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
+A evolução do sistema incluiu a autenticação local por CPF ou matrícula e senha, utilizando sessões do Django. O commit dessa mudança foi registrado em 29 de setembro de 2026, após a última data das fichas de frequência consultadas. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
 
 A construção dos relatórios partiu dos quantitativos empregados pela biblioteca. A aplicação passou a gerar visões diária, mensal e anual a partir dos registros de uso, além de indicadores e exportações em CSV, XLSX e PDF. O relatório mensal preserva a organização por dias e turnos, aproximando-se do documento utilizado no setor.
 
@@ -89,7 +95,10 @@ O código e a documentação foram mantidos em repositório Git. Os documentos d
 
 \section{Resultados obtidos}\label{sec:resultados}
 
-O resultado do trabalho foi uma aplicação web que reúne o registro de utilização da Sala de Informática e a geração dos relatórios em uma mesma base de dados. A versão apresentada nesta seção corresponde à implementação da branch \texttt{feature/login-cpf-matricula}. A data da evolução do login deverá ser confrontada com o encerramento formal do estágio antes da entrega definitiva do relatório.
+O resultado do trabalho foi uma aplicação web que reúne o registro de utilização da Sala de Informática e a geração dos relatórios em uma mesma base de dados. A versão apresentada inclui a atualização de autenticação registrada em 29 de setembro de 2026.
+
+% Versão do sistema consultada: feature/login-cpf-matricula, commit 8d0854a.
+% Confirmar a data de encerramento formal do estágio antes da versão definitiva.
 
 \subsection{Acesso ao sistema}
 
@@ -117,4 +126,4 @@ O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como o
 
 \subsection{Limites da versão desenvolvida}
 
-A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão analisada. A execução de testes automatizados ainda requer consolidação dos resultados; a última execução de integração contínua consultada apresentou falhas nos testes do backend e de ponta a ponta. Não há, nos registros examinados, comprovação de adoção permanente pela biblioteca nem medição da redução do tempo de atendimento.
+A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão analisada. A execução de integração contínua de 1º de dezembro de 2026 apresentou falhas nos testes do backend e de ponta a ponta.\footnote{Registro da execução: \url{https://github.com/MarcosVini753/estagio/actions/runs/46727000044}.} Os resultados dos testes precisam ser consolidados antes da entrega definitiva. Não há, nos registros examinados, comprovação de adoção permanente pela biblioteca nem medição da redução do tempo de atendimento.
