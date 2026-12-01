@@ -27,6 +27,9 @@
 \usepackage{mathptmx}
 \renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
 
+% Marcadores provisórios: retirar após inserir as evidências reais.
+\newcommand{\evidenciapendente}[1]{\par\smallskip\noindent\textit{[Evidência a inserir: #1.]}\par\smallskip}
+
 % Quadros têm numeração e lista próprias, como previsto no modelo Word.
 % Comandos fornecidos pela classe memoir, utilizada pelo abnTeX2.
 \newcommand{\quadroname}{Quadro}
@@ -79,10 +82,28 @@
 \input{capitulos/02-fundamentacao}
 \input{capitulos/03-estagio}
 
-% Capítulo 4: considerações finais e recomendações, a redigir após revisão
-% das evidências e da validação com os responsáveis pelo estágio.
+\input{capitulos/04-consideracoes}
 
 \postextual
 \bibliography{referencias_estagio}
+
+% Apêndices e anexos: estrutura provisória, sem reproduzir documentos ainda não selecionados.
+\begin{apendicesenv}
+  \partapendices
+  \chapter{Documento de requisitos}
+  \evidenciapendente{documento de requisitos revisado}
+  \chapter{Diagramas complementares}
+  \evidenciapendente{diagramas selecionados do repositório}
+  \chapter{Guia de utilização do sistema}
+  \evidenciapendente{guia de utilização da versão apresentada}
+\end{apendicesenv}
+
+\begin{anexosenv}
+  \partanexos
+  \chapter{Ficha de controle de usuários}
+  \evidenciapendente{modelo institucional em branco}
+  \chapter{Quantitativo de atendimento}
+  \evidenciapendente{exemplo do documento institucional de 2025}
+\end{anexosenv}
 
 \end{document}
