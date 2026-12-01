@@ -45,7 +45,7 @@ pdflatex -shell-escape relatorio_estagio.tex
 5. Preencher os placeholders de aprovação (data e banca), dedicatória, agradecimentos, epígrafe, resumo, abstract e palavras-chave em `pre-textuais.tex`.
 6. Revisar as listas automáticas de figuras, quadros e tabelas quando houver elementos com legendas nos capítulos.
 
-**Nota de escopo:** a aplicação documentada ainda não possui autenticação institucional real, fila de espera, relatório semanal específico ou interface própria funcional para o Administrador. O relatório não apresenta essas funcionalidades como implementadas.
+**Nota de escopo:** a aplicação documentada ainda não possui autenticação institucional real, relatório semanal específico ou interface própria funcional para o Administrador. O relatório não apresenta essas funcionalidades como implementadas.
 
 ## Elementos antes do sumário
 
