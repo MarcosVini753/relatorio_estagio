@@ -1,61 +1,61 @@
 \chapter{Introdução}\label{cap:introducao}
 
-A Biblioteca Central Ruy Alberto Costa Lins, situada no Campus Sede da Universidade Federal do Acre (UFAC), em Rio Branco, disponibiliza computadores à comunidade acadêmica em sua Sala de Informática, também denominada Sala Virtual na documentação inicial do projeto. No início do estágio, o controle de utilização desse espaço era realizado por meio de fichas impressas de presença e de registros posteriormente reunidos para elaboração de relatórios. Embora essa rotina permitisse acompanhar os atendimentos, a consulta histórica e a consolidação das informações exigiam procedimentos manuais.
+A Biblioteca Central Ruy Alberto Costa Lins, situada no Campus Sede da Universidade Federal do Acre (UFAC), em Rio Branco, disponibiliza computadores à comunidade acadêmica em sua Sala de Informática, também chamada de Sala Virtual. O controle de utilização desse espaço é realizado por meio de fichas impressas, preenchidas e assinadas pelos usuários. Com base nesses registros, a equipe da biblioteca contabiliza os atendimentos e elabora relatórios diários, semanais, mensais e anuais.
 
-A informatização do controle envolve mais do que a transposição da ficha de papel para uma tela. Para representar o uso de computadores, é necessário relacionar as sessões dos usuários, os horários de funcionamento, as reservas futuras, o estado dos equipamentos e eventuais ocorrências. Essas informações precisam permanecer coerentes mesmo quando uma reserva é cancelada, um computador entra em manutenção ou o usuário troca de equipamento durante a sessão.
-
-Nesse contexto, o Estágio Supervisionado teve como atividade central o desenvolvimento de um sistema web para apoiar a gestão da Sala de Informática da Biblioteca Central da UFAC. O trabalho compreendeu o levantamento das necessidades do setor, a especificação dos requisitos, a modelagem dos fluxos, a elaboração de protótipos, a implementação da aplicação, a realização de testes e a documentação do produto.
-
-O projeto acadêmico inicial orientou as primeiras decisões. Entretanto, durante o desenvolvimento, algumas propostas foram reformuladas e o escopo foi delimitado para viabilizar um produto mínimo funcional. Este relatório distingue, portanto, o que foi planejado, o que foi implementado na versão de demonstração e o que permanece como possibilidade de evolução. Da mesma forma, a existência de funcionalidades e de testes automatizados não é tomada como evidência de implantação definitiva ou de ganho de desempenho no atendimento sem avaliação específica.
+A informatização dessa rotina motivou o desenvolvimento de um sistema web durante o Estágio Supervisionado. O trabalho partiu da análise dos documentos utilizados pelo setor e compreendeu o levantamento de requisitos, a modelagem, a prototipação das interfaces, a implementação e os testes da aplicação.
 
 \section{Problema da pesquisa}\label{sec:problema}
 
-O controle manual de uso reúne informações que precisam ser consultadas de maneira articulada: identificação do usuário, computador utilizado, horários de entrada e saída e histórico dos atendimentos. Quando esses dados são armazenados em folhas impressas, a busca por registros anteriores e a preparação de totalizações por período dependem de conferência e consolidação posteriores. Também se torna mais difícil obter, durante o atendimento, uma visão integrada da disponibilidade dos computadores e dos horários reservados.
+A elaboração dos relatórios de atendimento da Sala de Informática exige que a equipe responsável consulte as fichas físicas, contabilize os registros por dia e turno e transcreva os totais para o documento de acompanhamento quantitativo. A repetição dessas tarefas demanda tempo e pode ocasionar erros de contagem ou transcrição.
 
-Além do registro de presença, o funcionamento da sala exige a observância de regras operacionais. Uma nova reserva não pode coincidir com outra utilização válida do equipamento. Computadores indisponíveis para manutenção não devem ser oferecidos como livres. Alterações no calendário de funcionamento precisam considerar compromissos já assumidos, sem apagar as condições históricas dos atendimentos realizados. Por fim, o sistema deve apresentar informações adequadas às tarefas dos usuários da sala e da equipe responsável por sua operação.
-
-Diante desse cenário, estabeleceu-se a seguinte questão orientadora: \emph{como um sistema web pode apoiar, de maneira organizada e acessível, o registro, o acompanhamento e a produção de informações sobre a utilização dos computadores da Sala de Informática da Biblioteca Central da UFAC?}
+Diante dessa situação, formulou-se a seguinte questão: \emph{como um sistema web pode facilitar o controle de utilização dos computadores e a elaboração de relatórios de atendimento da Sala de Informática da Biblioteca Central da UFAC?}
 
 \section{Objetivos da pesquisa}\label{sec:objetivos}
 
 \subsection{Objetivo geral}
 
-Desenvolver um sistema web para organizar o registro, o acompanhamento e a geração de relatórios de utilização dos computadores da Sala de Informática da Biblioteca Central da UFAC, considerando os processos de atendimento e as regras de funcionamento do ambiente.
+Desenvolver um sistema web para auxiliar o controle de utilização dos computadores e a geração de relatórios de atendimento da Sala de Informática da Biblioteca Central da UFAC.
 
 \subsection{Objetivos específicos}
 
-Para alcançar o objetivo geral, o trabalho foi orientado pelos seguintes objetivos específicos:
-
 \begin{enumerate}
-    \item Analisar o processo manual e identificar os requisitos necessários à informatização do controle de uso.
-    \item Modelar os atores, os dados, as regras de negócio e os principais fluxos da aplicação.
-    \item Implementar a consulta de disponibilidade dos computadores e o agendamento de horários compatíveis com o funcionamento da sala.
-    \item Desenvolver o registro de entrada, permanência, troca de computador e saída, preservando o histórico das sessões.
-    \item Permitir o acompanhamento do estado operacional dos equipamentos e o registro de ocorrências.
-    \item Construir interfaces voltadas ao Usuário da Sala, ao Monitor da Sala e ao Supervisor da Biblioteca.
-    \item Produzir relatórios e indicadores derivados dos registros operacionais, com recursos de consulta e exportação.
-    \item Verificar os fluxos implementados por meio de testes e documentar as decisões técnicas e os procedimentos de continuidade do sistema.
+    \item Analisar o processo de atendimento e levantar os requisitos do sistema.
+    \item Modelar os processos, os dados e as interfaces da aplicação.
+    \item Implementar funcionalidades de autenticação, reserva e registro de utilização dos computadores.
+    \item Desenvolver recursos de acompanhamento operacional, geração de relatórios e indicadores.
+    \item Realizar testes e documentar o sistema desenvolvido.
 \end{enumerate}
-
-Esses objetivos representam o recorte adotado durante a construção do produto. A fila de espera, prevista no projeto inicial, foi excluída do escopo implementado. A autenticação institucional e a interface administrativa própria também foram mantidas como evoluções futuras.
 
 \section{Justificativa da pesquisa}\label{sec:justificativa}
 
-A necessidade de organizar os registros de atendimento motivou o desenvolvimento do sistema. Uma base estruturada de informações sobre computadores, reservas, sessões e ocorrências permite estabelecer regras uniformes para registrar e consultar a utilização do espaço. A geração de relatórios a partir dessa mesma base pode reduzir etapas de consolidação manual e apoiar o acompanhamento por data, período e equipamento. Esses benefícios são possibilidades proporcionadas pela solução; sua magnitude dependeria de avaliação posterior no ambiente de uso.
+No ano de 2025, o houve um total de 4.326 atendimentos na Sala de Informática da Biblioteca Central da UFAC. Esse volume ajuda a dimensionar o trabalho de contabilização dos registros para a elaboração dos relatórios.
 
-O problema também apresenta relevância técnica. Foi necessário explicitar condições que, em um processo manual, poderiam depender da interpretação dos responsáveis pelo atendimento, como intervalos válidos para reservas, tolerâncias de entrada e saída, conflitos de utilização, alterações nos horários de funcionamento e correções de registros. O tratamento dessas condições está relacionado à especificação de requisitos verificáveis e à definição de regras consistentes, conforme discutido por \citeonline{sommerville2016} e na ISO/IEC/IEEE 29148:2018 \cite{iso29148_2018}.
+Com o registro digital dos atendimentos, os quantitativos podem ser obtidos diretamente dos dados armazenados pelo sistema. A consulta de disponibilidade e o agendamento também auxiliam na organização do uso dos computadores.
 
-As necessidades de interação variam entre os perfis. O usuário precisa localizar um computador e registrar sua utilização; o monitor acompanha as atividades em andamento; e o supervisor configura parâmetros e analisa informações consolidadas. A organização dessas tarefas em interfaces distintas encontra fundamento nas práticas de Interação Humano-Computador e de projeto centrado nas pessoas \cite{barbosaSilva2010,iso9241_210_2019}.
+As necessidades de interação variam entre os perfis: o usuário realiza as operações de utilização dos computadores, o monitor acompanha os atendimentos e o supervisor configura o funcionamento da sala e consulta os relatórios. A organização das interfaces de acordo com essas tarefas fundamenta-se nas práticas de Interação Humano-Computador e de projeto centrado nas pessoas \cite{barbosaSilva2010,iso9241_210_2019}.
 
-Do ponto de vista da formação acadêmica, o estágio possibilitou aplicar conhecimentos de Engenharia de Software, banco de dados, arquitetura de sistemas, desenvolvimento web, testes e documentação a uma demanda institucional. A preservação do código e dos artefatos técnicos também contribui para a manutenção e a eventual continuidade do produto.
+Do ponto de vista acadêmico, o estágio possibilitou aplicar conhecimentos adquiridos no curso de Sistemas de Informação, especialmente nas áreas de Engenharia de Software, desenvolvimento web, banco de dados e Interação Humano-Computador. A documentação e o versionamento do código também contribuem para a manutenção e a continuidade do sistema.
 
 \section{Metodologia}\label{sec:metodologia}
 
-O trabalho foi de natureza aplicada e organizado em incrementos de desenvolvimento, com análise qualitativa do processo de atendimento como ponto de partida. Inicialmente, foram examinados os modelos de registro utilizados pela biblioteca e discutidas as necessidades operacionais com a supervisão. Essas informações subsidiaram a especificação de requisitos, a descrição de casos de uso, a elaboração de diagramas de atividades e a prototipação das interfaces.
+O estágio teve natureza aplicada. A primeira etapa consistiu na análise das fichas de controle e dos relatórios utilizados pela biblioteca, juntamente com o levantamento das necessidades do setor. A partir dessas informações, foram definidos os requisitos e elaborados os diagramas e protótipos que orientaram a construção do sistema.
 
-Em seguida, foram definidos o modelo de domínio, as regras de operação e a arquitetura da aplicação. A implementação foi realizada por incrementos relacionados à disponibilidade de computadores, às reservas, às sessões de uso, ao calendário operacional, às ocorrências, às interfaces dos perfis e aos relatórios. O versionamento do código e a documentação das decisões técnicas acompanharam o processo.
+O desenvolvimento ocorreu de forma incremental. Inicialmente, foram estruturados o banco de dados e o backend, seguidos pelas operações de reserva e utilização dos computadores. As interfaces dos perfis, o calendário operacional e os relatórios foram desenvolvidos e refinados ao longo dos incrementos. O controle de versões e a documentação acompanharam essas atividades.
 
-A verificação utilizou dados fictícios, testes das regras e das interfaces de programação de aplicações (APIs), restrições de integridade no banco de dados e testes de ponta a ponta dos fluxos web. Entre os cenários previstos na documentação constam conflitos de reserva, mudanças de estado de computadores, transições de sessão, diferenciação de permissões entre perfis simulados e consistência das projeções de relatórios. Essa estratégia permitiu avaliar o comportamento implementado, sem substituir a necessidade de validação com os responsáveis pelo atendimento real.
+Foram preparados testes de regras de negócio, APIs e fluxos de interface, utilizando dados fictícios em ambiente de desenvolvimento. As verificações permitiram identificar pontos de correção durante a implementação. A descrição das atividades e das evidências correspondentes encontra-se no Capítulo~\ref{cap:estagio}.
 
-Para redigir o relatório, foram utilizados o projeto acadêmico, as fichas de frequência e os artefatos do repositório da aplicação, incluindo requisitos, arquitetura, diagramas, decisões técnicas e registros de implementação. Resultados ainda não demonstrados, como redução mensurada do tempo de atendimento e operação contínua em produção, não foram presumidos.
+A Figura~\ref{fig:metodologia} sintetiza as etapas do desenvolvimento e o ciclo de revisões e correções.
 
+\begin{figure}[!htbp]
+  \centering
+  \includegraphics[width=0.68\linewidth,height=0.62\textheight,keepaspectratio]{figuras/metodologia.png}
+  \caption{Etapas metodológicas do desenvolvimento do sistema}
+  \label{fig:metodologia}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{figure}
+\FloatBarrier
+
+\section{Organização do estudo}\label{sec:organizacao}
+
+O relatório está organizado em quatro capítulos. O primeiro apresenta o problema, os objetivos, a justificativa e a metodologia. O segundo reúne os conceitos e tecnologias que fundamentaram o trabalho. O terceiro caracteriza a Biblioteca Central, descreve as atividades do estágio e apresenta o sistema desenvolvido. O quarto é destinado às considerações finais e recomendações. Os documentos complementares serão reunidos nos apêndices e anexos.
