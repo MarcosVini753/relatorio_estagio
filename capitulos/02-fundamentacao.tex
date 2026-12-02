@@ -4,50 +4,50 @@ Neste capítulo são apresentados os conceitos que orientaram a análise, o dese
 
 \section{Engenharia de Software}\label{sec:engenharia}
 
-A Engenharia de Software compreende os métodos e processos utilizados na especificação, no desenvolvimento e na evolução de software. Segundo \citeonline{sommerville2016}, a construção de um sistema envolve tanto a implementação das funcionalidades solicitadas quanto a preocupação com sua qualidade e manutenção.
+A Engenharia de Software compreende os métodos e processos utilizados na especificação, no desenvolvimento e na evolução de software. Segundo \textcite{sommerville2016}, a construção de um sistema envolve tanto a implementação das funcionalidades solicitadas quanto a preocupação com sua qualidade e manutenção.
 
 \subsection{Processo de desenvolvimento de software}
 
-Um processo de software organiza as atividades necessárias à produção de um sistema. No desenvolvimento incremental, as funcionalidades são entregues em partes, o que permite revisar decisões e incorporar correções durante a construção do produto \cite{sommerville2016}.
+Um processo de software organiza as atividades necessárias à produção de um sistema. No desenvolvimento incremental, as funcionalidades são entregues em partes, o que permite revisar decisões e incorporar correções durante a construção do produto \parencite{sommerville2016}.
 
 \subsection{Engenharia de requisitos}
 
-Os requisitos funcionais descrevem os serviços que o sistema deve oferecer. Os não funcionais estabelecem propriedades de qualidade e restrições, como segurança, desempenho e usabilidade. A ISO/IEC/IEEE 29148:2018 apresenta orientações para a especificação de requisitos claros e verificáveis \cite{iso29148_2018}. As regras de negócio, por sua vez, expressam condições próprias do domínio que devem ser respeitadas pelas operações do software.
+Os requisitos funcionais descrevem os serviços que o sistema deve oferecer. Os não funcionais estabelecem propriedades de qualidade e restrições, como segurança, desempenho e usabilidade. A especificação dos requisitos deve favorecer sua compreensão e permitir a verificação do atendimento às necessidades identificadas \parencite{sommerville2016}. As regras de negócio, por sua vez, expressam condições próprias do domínio que devem ser respeitadas pelas operações do software.
 
 \subsection{Modelagem de sistemas}
 
-A modelagem auxilia a compreensão do problema e a comunicação das decisões de projeto. Diagramas de casos de uso representam as interações entre atores e sistema; diagramas de atividades descrevem a sequência das operações e suas alternativas. O modelo de domínio representa as entidades relevantes e suas relações \cite{sommerville2016}.
+A modelagem auxilia a compreensão do problema e a comunicação das decisões de projeto. Diagramas de casos de uso representam as interações entre atores e sistema; diagramas de atividades descrevem a sequência das operações e suas alternativas. O modelo de domínio representa as entidades relevantes e suas relações \parencite{sommerville2016}.
 
 \subsection{Testes de software}
 
-Os testes permitem verificar o comportamento do software diante das condições previstas nos requisitos. Testes de unidades, de integração e de ponta a ponta examinam diferentes níveis da aplicação. A verificação busca identificar se o produto atende às especificações, enquanto a validação considera sua adequação às necessidades dos usuários \cite{sommerville2016}.
+Os testes permitem verificar o comportamento do software diante das condições previstas nos requisitos. Testes de unidades, de integração e de ponta a ponta examinam diferentes níveis da aplicação. A verificação busca identificar se o produto atende às especificações, enquanto a validação considera sua adequação às necessidades dos usuários \parencite{sommerville2016}.
 
 \section{Desenvolvimento Web}\label{sec:arquitetura}
 
-Uma aplicação web é acessada por meio de um navegador que envia requisições a um servidor. O servidor processa as operações e fornece respostas, podendo consultar um banco de dados. A separação entre apresentação, regras de negócio e persistência facilita a organização e a manutenção do código \cite{sommerville2016}.
+Uma aplicação web é acessada por meio de um navegador que envia requisições a um servidor. O servidor processa as operações e fornece respostas, podendo consultar um banco de dados. A separação entre apresentação, regras de negócio e persistência facilita a organização e a manutenção do código \parencite{sommerville2016}.
 
 \subsection{Python, Django e Django REST Framework}
 
-Python é a linguagem utilizada no desenvolvimento do backend. O Django oferece recursos para o tratamento de requisições, o acesso a bancos de dados, a renderização de páginas e a autenticação de usuários \cite{djangoAuth}. O Django REST Framework (DRF) fornece recursos para a construção de interfaces de programação de aplicações (APIs) \cite{drfDocs}.
+Python é a linguagem utilizada no desenvolvimento do backend. O Django é um framework web que oferece recursos para o tratamento de requisições, a modelagem e consulta de dados e a renderização de páginas no servidor \parencite{djangoDocs}. O Django REST Framework (DRF) fornece recursos para a construção de interfaces de programação de aplicações (APIs) \parencite{drfDocs}.
 
 \subsection{Tecnologias de frontend}
 
-A interface web utiliza HTML, CSS e JavaScript. Os templates do Django permitem gerar páginas no servidor. O HTMX possibilita atualizar trechos de HTML sem recarregar toda a página \cite{htmxDocs}. Alpine.js auxilia na interação com os componentes da página \cite{alpineDocs}, enquanto Tailwind CSS fornece classes utilitárias para definir estilos \cite{tailwindDocs}.
+A interface web utiliza HTML, CSS e JavaScript. Os templates do Django permitem gerar páginas no servidor \parencite{djangoDocs}. O HTMX possibilita enviar requisições e substituir trechos de HTML sem recarregar toda a página \parencite{htmxDocs}. O Alpine.js oferece diretivas para controlar o estado e as interações dos componentes da interface \parencite{alpineDocs}, enquanto o Tailwind CSS fornece classes utilitárias para definir estilos \parencite{tailwindDocs}.
 
 \section{Banco de dados e integridade da informação}\label{sec:banco}
 
-Um banco de dados relacional organiza os dados em tabelas, cujos registros podem estar relacionados por chaves. Restrições de integridade permitem rejeitar estados incompatíveis com as regras definidas para os dados \cite{silberschatz2019}.
+Um banco de dados relacional organiza os dados em tabelas, cujos registros podem estar relacionados por chaves. Restrições de integridade permitem rejeitar estados incompatíveis com as regras definidas para os dados \parencite{silberschatz2019}.
 
-O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. As transações permitem agrupar operações que devem ser concluídas em conjunto. Esse recurso é especialmente relevante quando solicitações simultâneas modificam informações relacionadas, pois contribui para evitar alterações parciais ou inconsistentes \cite{silberschatz2019}.
+O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. Suas transações permitem agrupar operações de maneira atômica, de modo que sejam confirmadas em conjunto ou desfeitas em caso de falha \parencite{postgresql17}. Esse recurso, associado aos mecanismos de controle de concorrência, contribui para preservar a integridade dos dados quando solicitações simultâneas modificam registros relacionados \parencite{silberschatz2019}.
 
 \section{Interação Humano-Computador e acessibilidade}\label{sec:ihc}
 
-A Interação Humano-Computador (IHC) estuda a relação entre as pessoas e os sistemas interativos. \citeonline{barbosaSilva2010} apresentam métodos para investigar necessidades, projetar interfaces e avaliar a interação. A ISO 9241-210:2019 orienta o projeto centrado nas pessoas, considerando o contexto de uso e a avaliação iterativa das soluções \cite{iso9241_210_2019}.
+A Interação Humano-Computador (IHC) estuda a relação entre as pessoas e os sistemas interativos. \textcite{barbosaSilva2010} apresentam métodos para investigar necessidades, projetar interfaces e avaliar a interação. O projeto de interfaces deve considerar as características dos usuários, suas tarefas e o contexto em que o sistema será utilizado \parencite{barbosaSilva2010}.
 
-Os protótipos permitem discutir a apresentação das informações e as sequências de interação antes da implementação. A acessibilidade complementa essas preocupações. O Modelo de Acessibilidade em Governo Eletrônico (eMAG) e as Web Content Accessibility Guidelines (WCAG) 2.2 fornecem recomendações para aspectos como identificação dos controles, contraste e navegação por teclado \cite{emag2014,wcag22_2024}.
+Os protótipos permitem discutir a apresentação das informações e as sequências de interação antes da implementação. A acessibilidade complementa essas preocupações. O Modelo de Acessibilidade em Governo Eletrônico (eMAG) e as Web Content Accessibility Guidelines (WCAG) 2.2 fornecem recomendações para aspectos como identificação dos controles, contraste e navegação por teclado \parencite{emag2014,wcag22_2024}.
 
 \section{Autenticação e controle de acesso}\label{sec:seguranca}
 
-A autenticação verifica a identidade associada a uma conta. A autorização determina as operações que essa conta pode realizar. O Django dispõe de um sistema de autenticação que inclui contas, permissões e sessões \cite{djangoAuth}.
+A autenticação verifica a identidade associada a uma conta. A autorização determina as operações que essa conta pode realizar. O Django dispõe de um sistema de autenticação que inclui contas, permissões e sessões \parencite{djangoAuth}.
 
-Como o uso de identificadores pessoais exige cuidados com seu tratamento, a Lei Geral de Proteção de Dados Pessoais (LGPD) estabelece, entre outros, os princípios da finalidade, da necessidade e da segurança \cite{brasilLGPD2018}. Esses princípios devem orientar a coleta e a utilização dos dados, limitando-os ao necessário para a finalidade do sistema.
+O tratamento de identificadores pessoais deve observar, entre outros, os princípios da finalidade, da necessidade e da segurança estabelecidos pela Lei Geral de Proteção de Dados Pessoais (LGPD) \parencite[art.~6\textordmasculine]{brasilLGPD2018}. Esses princípios orientam a limitação da coleta aos dados necessários e a adoção de medidas para protegê-los.

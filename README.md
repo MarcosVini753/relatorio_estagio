@@ -19,13 +19,13 @@ O exemplo do estágio de outra organização e seus arquivos compilados antigos 
 
 ## Compilação
 
-No Overleaf, configure **`main.tex` como arquivo principal** e selecione o compilador **pdfLaTeX**. O projeto utiliza BibTeX para referências e `epstopdf` para o brasão em EPS.
+No Overleaf, configure **`main.tex` como arquivo principal** e selecione o compilador **pdfLaTeX**. O projeto utiliza `biblatex-abnt` com Biber para citações e referências, e `epstopdf` para o brasão em EPS. Para suporte às NBR 10520:2023 e NBR 6023:2025, prefira `biblatex-abnt` 5.0 ou superior, que exige `biblatex` 3.22+ e Biber 2.22+. Distribuições TeX Live anteriores podem produzir diferenças na normalização. No Overleaf, selecione uma versão do TeX Live que contenha esses pacotes, quando disponível; se necessário, consulte [a documentação do estilo](https://ctan.org/pkg/biblatex-abnt).
 
 Para compilar localmente em uma instalação LaTeX compatível:
 
 ```sh
 pdflatex -shell-escape main.tex
-bibtex main
+biber main
 pdflatex -shell-escape main.tex
 pdflatex -shell-escape main.tex
 ```

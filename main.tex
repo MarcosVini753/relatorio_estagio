@@ -2,7 +2,7 @@
 % Estrutura baseada no modelo Word de Relatório de Estágio da UFAC.
 % Conteúdo: Marcos Vinícius Moraes Costa — Biblioteca Central da UFAC.
 %
-% Compilação: pdfLaTeX -> BibTeX -> pdfLaTeX -> pdfLaTeX.
+% Compilação: pdfLaTeX -> Biber -> pdfLaTeX -> pdfLaTeX.
 
 \documentclass[
   12pt,
@@ -23,8 +23,11 @@
 \usepackage{placeins}
 \usepackage[outdir=./]{epstopdf} % brasão EPS do estilo UFAC
 \usepackage{booktabs}
-\usepackage[alf,abnt-emphasize=bf]{abntex2cite}
-\citeoption{AuthorYEAR}
+% Citações autor-data com caixa mista (NBR 10520:2023).
+% Preferir biblatex-abnt 5.0+ com biblatex/Biber compatíveis para a NBR 6023:2025.
+\usepackage{csquotes}
+\usepackage[backend=biber,style=abnt,maxcitenames=3,maxbibnames=99,giveninits=false,isbn=false]{biblatex}
+\addbibresource{referencias_estagio.bib}
 \usepackage{mathptmx}
 \renewcommand{\ABNTEXchapterfont}{\rmfamily\bfseries}
 
@@ -86,7 +89,7 @@
 \input{capitulos/04-consideracoes}
 
 \postextual
-\bibliography{referencias_estagio}
+\printbibliography[heading=bibintoc,title={Referências}]
 
 % Apêndices e anexos: estrutura provisória, sem reproduzir documentos ainda não selecionados.
 \begin{apendicesenv}
