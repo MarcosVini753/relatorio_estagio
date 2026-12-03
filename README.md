@@ -33,7 +33,7 @@ pdflatex -shell-escape main.tex
 Alternativamente, o `latexmk` automatiza as passagens do pdfLaTeX e do Biber:
 
 ```sh
-latexmk -pdf -shell-escape -interaction=nonstopmode -file-line-error main.tex
+latexmk -pdf -shell-escape -halt-on-error -interaction=nonstopmode -file-line-error main.tex
 ```
 
 Para verificar os diagnósticos da última compilação antes da limpeza:
@@ -46,6 +46,8 @@ grep -nEi 'warn|error' main.blg
 Depois de uma compilação bem-sucedida, `latexmk -c main.tex` remove arquivos auxiliares sem apagar o PDF. Use `latexmk -C main.tex` somente quando desejar também remover o PDF e reconstruí-lo.
 
 ### Compatibilidade do template
+
+A classe abnTeX2 é baseada em `memoir`, que já fornece `\newfloat` para definir quadros. Não carregue o pacote `float`, que redefine esse comando com outra sintaxe. Para figuras que devem permanecer no ponto de inserção, utilize uma `minipage` com `\figcaption` (definida por `\newfixedcaption` em `main.tex`). A opção `-halt-on-error` interrompe a compilação diante de erros, evitando tratar um PDF parcial como resultado válido.
 
 A classe abnTeX2 1.9.7 carrega internamente o alias de idioma `brazil`, depreciado nas versões recentes do Babel. O documento já declara `brazilian`; enquanto a classe não for atualizada, o pacote `silence` filtra exclusivamente esse aviso conhecido, sem alterar a língua, a classe instalada ou os demais diagnósticos. Se o pacote estiver ausente no TeX Live oficial, instale-o com `tlmgr install silence` (com privilégios de administrador, se necessário).
 
