@@ -1,0 +1,5 @@
+# Proveniência dos artefatos
+
+Origem: [estagio, commit `6c8af4a34445ee45cec869c922d35b105c0bc2c9`](https://github.com/MarcosVini753/estagio/tree/6c8af4a34445ee45cec869c922d35b105c0bc2c9), branch `feature/login-cpf-matricula`. Os 13 arquivos PlantUML de casos de uso e atividades foram copiados sem alteração. O fluxo 11 de relatórios não foi importado por divergir do escopo implementado (inclui relatório semanal e validação persistida). Os arquivos Mermaid originais de arquitetura e ERD permanecem em `docs/architecture/diagrams/`; `arquitetura.puml` e `modelo-dominio.puml` são novas representações simplificadas, derivadas das descrições e relações documentadas, sem pretensão de reproduzir todas as entidades ou campos. As imagens institucionais são cópias byte a byte de `docs/ficha_uso.png` e `docs/relatorio_uso.png`. A ficha está em branco; o quantitativo é de dezembro de 2025, com total anual informado.
+
+A renderização é local: `bash scripts/render-diagrams.sh`. Não requer PlantUML durante a compilação LaTeX; os PNGs devem ser conferidos e versionados. O protótipo histórico está em `docs/prototipos/`.
