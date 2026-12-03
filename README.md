@@ -55,15 +55,15 @@ A âncora automática de página do Hyperref é desativada somente durante a emi
 
 ## Diagramas PlantUML
 
-Os códigos-fonte editáveis ficam em `docs/diagrams/`, e as imagens utilizadas pelo LaTeX ficam em `figuras/`. Os arquivos têm o mesmo nome-base para facilitar a atualização: `metodologia.puml` → `metodologia.png` e `organograma.puml` → `organograma.png`.
+Os códigos-fonte editáveis ficam em `docs/diagrams/`, e os PNGs utilizados pelo LaTeX ficam em `figuras/`, preservando a hierarquia de diretórios. Por exemplo, `docs/diagrams/casos-de-uso/usuario.puml` gera `figuras/casos-de-uso/usuario.png`.
 
-Para regenerar as imagens a partir da raiz do repositório, com Java, Graphviz e o arquivo `plantuml.jar` disponíveis:
+Com Java, Graphviz e PlantUML disponíveis, execute na raiz (Linux, WSL ou Git Bash):
 
 ```sh
-java -jar plantuml.jar -charset UTF-8 -tpng -o ../../figuras docs/diagrams
+PLANTUML_JAR=/caminho/plantuml.jar bash scripts/render-diagrams.sh
 ```
 
-O caminho de saída relativo é calculado a partir do diretório dos arquivos `.puml`. Revise as imagens geradas antes de versioná-las. A compilação do relatório não exige PlantUML: utiliza os PNGs já versionados. Consulte a [documentação oficial da linha de comando](https://plantuml.com/command-line).
+Se o JAR estiver na raiz como `plantuml.jar`, basta `bash scripts/render-diagrams.sh`. Confira e versione os PNGs gerados; o LaTeX não exige PlantUML e mantém marcadores provisórios quando a imagem não existe. A proveniência está em [docs/diagrams/ORIGEM.md](docs/diagrams/ORIGEM.md). Os documentos institucionais estão em `figuras/institucionais/`; o protótipo histórico em `docs/prototipos/`.
 
 ## Fontes do conteúdo
 
