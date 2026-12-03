@@ -44,7 +44,72 @@ Com base nas necessidades identificadas, foram definidos os fluxos de utilizaç�
 
 A especificação considerou também a integridade dos registros, o controle de acesso e a apresentação das informações em diferentes tamanhos de tela. As regras de horários e a impossibilidade de registrar usos conflitantes orientaram a modelagem e os testes posteriores.
 
-\evidenciapendente{quadros de requisitos funcionais (RF) e não funcionais (RNF), reconciliados com os documentos de produto e regras de negócio da versão analisada}
+Os Quadros~\ref{qua:requisitos-funcionais} e~\ref{qua:requisitos-nao-funcionais} sintetizam os requisitos identificados na versão desenvolvida do sistema. O Supervisor também possui as permissões operacionais do Monitor. A identificação dos requisitos foi organizada para este relatório, agrupando funcionalidades relacionadas. Os requisitos de qualidade descrevem os mecanismos previstos e adotados na construção da aplicação, sem implicar certificação ou aprovação integral nos testes.
+
+% Base da síntese: MarcosVini753/estagio, feature/login-cpf-matricula,
+% commit 6c8af4a34445ee45cec869c922d35b105c0bc2c9.
+% RF: docs/product/01-escopo-mvp.md, 02-atores-e-permissoes.md,
+% 03-regras-de-negocio.md, 04-casos-de-uso-e-fluxos.md,
+% docs/architecture/06-relatorios.md e rotas das APIs dos módulos.
+% RNF: docs/architecture/05-autenticacao-e-autorizacao.md,
+% 06-relatorios.md, 07-auditoria-e-testes.md, 08-estado-implementacao.md.
+% Os identificadores RF/RNF são próprios da síntese deste relatório.
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Requisitos funcionais do sistema}
+  \label{qua:requisitos-funcionais}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{|p{0.12\linewidth}|p{0.80\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Descrição} \\ \hline
+    RF-01 & Autenticar os usuários por CPF ou matrícula e senha e permitir o encerramento da sessão de acesso. \\ \hline
+    RF-02 & Consultar o funcionamento da sala, os avisos operacionais e a disponibilidade dos computadores e horários para o dia atual ou seguinte. \\ \hline
+    RF-03 & Criar, consultar e cancelar reservas próprias para horários futuros de hoje ou amanhã, respeitando as regras de funcionamento. \\ \hline
+    RF-04 & Registrar a entrada para uso imediato ou vinculado a uma reserva válida. \\ \hline
+    RF-05 & Consultar a sessão de uso atual e permitir a troca de computador, preservando o histórico de alocações. \\ \hline
+    RF-06 & Registrar a saída do usuário e encerrar automaticamente sessões com prazo expirado. \\ \hline
+    RF-07 & Permitir que o usuário registre problemas nos computadores e consulte suas ocorrências. \\ \hline
+    RF-08 & Permitir ao Monitor acompanhar sessões ativas, consultar o histórico de uso e os estados dos computadores. \\ \hline
+    RF-09 & Permitir ao Monitor alterar o estado operacional dos computadores, tratando as sessões e reservas afetadas. \\ \hline
+    RF-10 & Permitir ao Monitor registrar, consultar e acompanhar ocorrências até sua resolução. \\ \hline
+    RF-11 & Permitir ao Monitor corrigir registros de uso e registrar a saída administrativa de usuários, mediante justificativa. \\ \hline
+    RF-12 & Permitir ao Supervisor cadastrar e editar os computadores do inventário. \\ \hline
+    RF-13 & Permitir ao Supervisor configurar turnos, horários regulares e temporários e exceções do calendário operacional, com prévia de impacto sobre reservas. \\ \hline
+    RF-14 & Permitir ao Supervisor publicar e desativar avisos e configurar políticas de reserva e parâmetros de relatórios. \\ \hline
+    RF-15 & Gerar relatórios diário, mensal e anual de atendimento para consulta pelo Supervisor. \\ \hline
+    RF-16 & Disponibilizar ao Supervisor indicadores de utilização, incluindo horários de maior uso e taxa de ocupação, e exportar relatórios e indicadores em CSV, XLSX e PDF. \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Requisitos não funcionais do sistema}
+  \label{qua:requisitos-nao-funcionais}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{|p{0.12\linewidth}|p{0.20\linewidth}|p{0.59\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Categoria} & \textbf{Descrição} \\ \hline
+    RNF-01 & Segurança & Restringir o acesso às operações conforme o perfil persistido da conta, com autenticação por sessão e proteção CSRF nas requisições de alteração. \\ \hline
+    RNF-02 & Privacidade & Armazenar senhas como hashes e utilizar referências internas independentes dos identificadores de login nos registros operacionais, sem expor identificadores individuais nas exportações. \\ \hline
+    RNF-03 & Integridade & Impedir reservas conflitantes e múltiplas sessões ou alocações ativas incompatíveis, utilizando validações, restrições de banco de dados e transações. \\ \hline
+    RNF-04 & Rastreabilidade & Preservar o histórico de utilização e registrar as ações administrativas sensíveis, com responsável, horário e justificativa quando aplicável. \\ \hline
+    RNF-05 & Usabilidade & Disponibilizar interfaces responsivas, adequadas à navegação em computadores e dispositivos móveis. \\ \hline
+    RNF-06 & Acessibilidade & Favorecer a navegação por teclado, o foco visível, mensagens acessíveis e a preferência por movimento reduzido. \\ \hline
+    RNF-07 & Desempenho & Paginar listagens extensas e utilizar consultas em lote na geração de relatórios, evitando consultas repetidas por dia do período. \\ \hline
+    RNF-08 & Manutenibilidade & Organizar a aplicação em módulos e serviços com responsabilidades definidas, mantendo documentação técnica, versionamento e testes automatizados. \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+
+\FloatBarrier
 
 \subsection{Modelagem do sistema}
 
