@@ -19,16 +19,37 @@ O exemplo do estágio de outra organização e seus arquivos compilados antigos 
 
 ## Compilação
 
-No Overleaf, configure **`main.tex` como arquivo principal** e selecione o compilador **pdfLaTeX**. O projeto utiliza BibTeX para referências e `epstopdf` para o brasão em EPS.
+No Overleaf, configure **`main.tex` como arquivo principal** e selecione o compilador **pdfLaTeX**. O projeto utiliza `biblatex-abnt` com Biber para citações e referências, e `epstopdf` para o brasão em EPS. Para suporte às NBR 10520:2023 e NBR 6023:2025, prefira `biblatex-abnt` 5.0 ou superior, que exige `biblatex` 3.22+ e Biber 2.22+. Distribuições TeX Live anteriores podem produzir diferenças na normalização. No Overleaf, selecione uma versão do TeX Live que contenha esses pacotes, quando disponível; se necessário, consulte [a documentação do estilo](https://ctan.org/pkg/biblatex-abnt).
 
 Para compilar localmente em uma instalação LaTeX compatível:
 
 ```sh
 pdflatex -shell-escape main.tex
-bibtex main
+biber main
 pdflatex -shell-escape main.tex
 pdflatex -shell-escape main.tex
 ```
+
+Alternativamente, o `latexmk` automatiza as passagens do pdfLaTeX e do Biber:
+
+```sh
+latexmk -pdf -shell-escape -interaction=nonstopmode -file-line-error main.tex
+```
+
+Para verificar os diagnósticos da última compilação antes da limpeza:
+
+```sh
+grep -nEi 'warning|error|undefined|overfull|underfull|fatal' main.log
+grep -nEi 'warn|error' main.blg
+```
+
+Depois de uma compilação bem-sucedida, `latexmk -c main.tex` remove arquivos auxiliares sem apagar o PDF. Use `latexmk -C main.tex` somente quando desejar também remover o PDF e reconstruí-lo.
+
+### Compatibilidade do template
+
+A classe abnTeX2 1.9.7 carrega internamente o alias de idioma `brazil`, depreciado nas versões recentes do Babel. O documento já declara `brazilian`; enquanto a classe não for atualizada, o pacote `silence` filtra exclusivamente esse aviso conhecido, sem alterar a língua, a classe instalada ou os demais diagnósticos. Se o pacote estiver ausente no TeX Live oficial, instale-o com `tlmgr install silence` (com privilégios de administrador, se necessário).
+
+A âncora automática de página do Hyperref é desativada somente durante a emissão da capa e reativada antes da folha de rosto. Isso evita a colisão de `page.1` sem alterar o contador das folhas ou desativar os demais links e marcadores.
 
 ## Fontes do conteúdo
 
