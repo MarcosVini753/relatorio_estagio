@@ -1,14 +1,13 @@
 @startuml
 title Fluxo de Atividade - Monitor corrige registro de uso
 
-note right of "Monitor"
-  Supervisor da Biblioteca
-  também executa este fluxo.
-end note
-
 |Monitor|
 start
 :Acessa historico de uso da sala;
+note right
+  Supervisor da Biblioteca
+  também executa este fluxo.
+end note
 :Define filtros de busca;
 
 |Sistema|

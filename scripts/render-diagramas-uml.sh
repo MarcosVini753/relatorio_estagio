@@ -9,7 +9,7 @@ for dir in casos-de-uso atividades; do
   mkdir -p "$root/figuras/diagramas/$dir"
   for puml in "$root/docs/diagrams/$dir/"*.puml; do
     test -f "$puml"
-    java -jar "$jar" -charset UTF-8 -failfast2 -tpng -o "$root/figuras/diagramas/$dir" "$puml"
+    java -Djava.awt.headless=true -jar "$jar" -charset UTF-8 -failfast2 -tpng -o "$root/figuras/diagramas/$dir" "$puml"
     test -s "$root/figuras/diagramas/$dir/$(basename "$puml" .puml).png"
   done
 done

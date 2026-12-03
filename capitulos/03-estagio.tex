@@ -36,7 +36,7 @@ Na etapa inicial, foram examinados dois documentos empregados no controle da Sal
 A análise desses documentos ajudou a definir quais informações o sistema precisaria registrar e quais relatórios deveriam ser disponibilizados. Além do registro dos atendimentos e da geração dos relatórios, foram definidos recursos de reserva, acompanhamento das sessões e controle dos equipamentos.
 
 % Fontes no repositório do sistema: docs/ficha_uso.png e docs/relatorio_uso.png.
-\evidenciapendente{ficha de controle de usuários em branco e exemplo do quantitativo de atendimento}
+Os modelos utilizados pelo setor estão reproduzidos nos Anexos~\ref{anexo:ficha-uso} e~\ref{anexo:quantitativo}.
 
 \subsection{Levantamento e especificação de requisitos}
 
@@ -54,7 +54,7 @@ Uma das decisões de modelagem foi separar a sessão de uso da alocação do com
 
 % Fontes: docs/diagrams/casos-de-uso/{usuario,monitor-da-sala,supervisor}.puml
 % e docs/diagrams/atividades/01-usuario-consultar-e-agendar.puml.
-Os diagramas de casos de uso sintetizam as operações dos três perfis. O diagrama de atividades de consulta e agendamento exemplifica a sequência de decisões do Usuário da Sala. Os demais fluxos são apresentados no Apêndice~\ref{ap:diagramas-complementares}.
+Os diagramas de casos de uso sintetizam as operações dos três perfis. O diagrama de atividades de consulta e agendamento exemplifica a sequência de decisões do Usuário da Sala. Os diagramas complementares da versão analisada são apresentados no Apêndice~\ref{ap:diagramas-complementares}.
 
 \IfFileExists{figuras/diagramas/casos-de-uso/usuario.png}{%
   \par\noindent\begin{minipage}{\linewidth}
@@ -102,7 +102,16 @@ Os diagramas de casos de uso sintetizam as operações dos três perfis. O diagr
 
 
 % Fonte: docs/architecture/02-modelo-de-dominio.md e modelos implementados.
-\evidenciapendente{modelo de domínio ou diagrama de classes simplificado}
+\IfFileExists{figuras/modelo-dominio.png}{
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/modelo-dominio.png}
+  \figcaption{Modelo conceitual simplificado do domínio}
+  \label{fig:modelo-dominio}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+}{\evidenciapendente{renderizar modelo conceitual simplificado do domínio}}
 
 \subsection{Prototipação}
 
@@ -116,7 +125,16 @@ Antes de concluir as interfaces, foram desenvolvidos protótipos para representa
 A implementação começou com a preparação do ambiente de desenvolvimento, a definição dos modelos de dados e a organização da aplicação em módulos Django. O PostgreSQL foi utilizado para armazenar os registros. A estrutura do backend permitiu reunir as regras de negócio em serviços compartilhados pelas páginas web e pelas APIs.
 
 % Fonte: docs/architecture/00-visao-geral.md.
-\evidenciapendente{diagrama de arquitetura da aplicação}
+\IfFileExists{figuras/arquitetura.png}{
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/arquitetura.png}
+  \figcaption{Arquitetura da aplicação}
+  \label{fig:arquitetura}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+}{\evidenciapendente{renderizar arquitetura da aplicação}}
 
 As primeiras operações desenvolvidas compreenderam a disponibilidade dos computadores, as reservas e o registro de entrada e saída. Em seguida, foram incorporadas as trocas de equipamento, o registro de problemas e a alteração de estados operacionais. Um computador em manutenção ou inativo deixa de ser oferecido para uso, e as reservas e sessões afetadas são tratadas pelo sistema.
 

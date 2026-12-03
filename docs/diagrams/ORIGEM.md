@@ -1,10 +1,6 @@
-# Diagramas importados
+# Proveniência dos artefatos
 
-Origem: https://github.com/MarcosVini753/estagio/tree/6c8af4a34445ee45cec869c922d35b105c0bc2c9/docs/diagrams
-
-Branch: `feature/login-cpf-matricula`.
-
-Fontes copiadas sem alteração; 3 casos de uso e 11 atividades.
+As fontes de casos de uso e atividades vieram do [repositório do sistema no commit `6c8af4a34445ee45cec869c922d35b105c0bc2c9`](https://github.com/MarcosVini753/estagio/tree/6c8af4a34445ee45cec869c922d35b105c0bc2c9), branch `feature/login-cpf-matricula`. São três diagramas de casos de uso e onze de atividades. Os hashes abaixo identificam os arquivos na origem. Nos fluxos 06 e 07, a nota sobre o Supervisor foi reposicionada para que o PlantUML a reconheça como parte do diagrama de atividades. O fluxo 11 é mantido como referência histórica e fica fora do relatório porque descreve relatório semanal e validação persistida, ausentes na versão analisada.
 
 - `docs/diagrams/casos-de-uso/usuario.puml` — blob `c7a254ebc45f0d62dd8adeaf110c2ccf42aa657f`
 - `docs/diagrams/casos-de-uso/monitor-da-sala.puml` — blob `b42ca1a40c91d3bb79c5d04fd177d3fcce9afea3`
@@ -20,3 +16,9 @@ Fontes copiadas sem alteração; 3 casos de uso e 11 atividades.
 - `docs/diagrams/atividades/10-supervisor-analisar-indicadores.puml` — blob `d4ce03082191bcaf91da5fe15d7ac502844b38e6`
 - `docs/diagrams/atividades/11-supervisor-gerar-relatorio-consolidado.puml` — blob `1d6bf8f2c1e50ce9de511a99c7fc13eae48f09a9`
 - `docs/diagrams/atividades/12-supervisor-configurar-calendario.puml` — blob `084794fb8050c8754eb91e34d3840fb8991458ed`
+
+Os arquivos Mermaid originais de arquitetura e domínio estão em `docs/architecture/diagrams/`. As fontes `arquitetura.puml` e `modelo-dominio.puml` são representações simplificadas produzidas para este relatório a partir da documentação do sistema.
+
+As imagens institucionais são cópias de `docs/ficha_uso.png` e `docs/relatorio_uso.png` do mesmo commit. A ficha está em branco, e o quantitativo corresponde a dezembro de 2025, com total anual informado. O protótipo histórico está em `docs/prototipos/`.
+
+Os comandos de renderização estão no [README](../../README.md#diagramas-plantuml).
