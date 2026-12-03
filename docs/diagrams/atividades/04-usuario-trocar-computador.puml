@@ -1,0 +1,45 @@
+@startuml
+title Fluxo de Atividade - Trocar de computador durante sessao ativa
+
+|Usuario da Sala|
+start
+:Acessa sua sessao atual;
+:Solicita troca de computador;
+
+|Sistema|
+:Verifica se o usuario possui sessao ativa;
+
+if (Possui sessao ativa?) then (Sim)
+  :Verifica se ainda resta tempo planejado;
+  if (Sessao esta na tolerancia?) then (Sim)
+    :Informa que a troca nao e mais permitida;
+    stop
+  else (Nao)
+    :Consulta computadores para o intervalo restante;
+    :Exibe destinos compativeis;
+  endif
+
+  |Usuario da Sala|
+  :Seleciona novo computador;
+
+  |Sistema|
+  :Reconcilia prazos vencidos no destino;
+  :Verifica reservas e sessoes em [agora, fim planejado);
+
+  if (Destino disponivel no intervalo restante?) then (Sim)
+    :Encerra alocacao anterior;
+    :Cria nova alocacao na mesma sessao;
+    :Exibe confirmacao da troca;
+    stop
+  else (Nao)
+    :Informa que o computador nao esta mais disponivel;
+    :Retorna a lista de computadores;
+    stop
+  endif
+
+else (Nao)
+  :Informa que nao ha sessao ativa para troca;
+  stop
+endif
+
+@enduml
