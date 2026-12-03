@@ -1,4 +1,5 @@
 @startuml
+skinparam dpi 300
 top to bottom direction
 
 skinparam backgroundColor white
@@ -8,6 +9,7 @@ skinparam defaultFontSize 14
 skinparam ArrowColor #315B7C
 skinparam ArrowThickness 1.3
 skinparam RoundCorner 8
+skinparam ranksep 20
 
 skinparam rectangle {
     BackgroundColor #E8F1F8
