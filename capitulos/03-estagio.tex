@@ -54,7 +54,52 @@ Uma das decisões de modelagem foi separar a sessão de uso da alocação do com
 
 % Fontes: docs/diagrams/casos-de-uso/{usuario,monitor-da-sala,supervisor}.puml
 % e docs/diagrams/atividades/01-usuario-consultar-e-agendar.puml.
-\evidenciapendente{diagramas de casos de uso e de atividades de consulta e agendamento}
+Os diagramas de casos de uso sintetizam as operações dos três perfis. O diagrama de atividades de consulta e agendamento exemplifica a sequência de decisões do Usuário da Sala. Os demais fluxos são apresentados no Apêndice~\ref{ap:diagramas-complementares}.
+
+\IfFileExists{figuras/diagramas/casos-de-uso/usuario.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/usuario.png}
+    \figcaption{Diagrama de casos de uso do Usuário da Sala}
+    \label{fig:uml-usuario}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor.}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Usuário da Sala (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/casos-de-uso/monitor-da-sala.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/monitor-da-sala.png}
+    \figcaption{Diagrama de casos de uso do Monitor da Sala}
+    \label{fig:uml-monitor-da-sala}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor.}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Monitor da Sala (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/casos-de-uso/supervisor.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/supervisor.png}
+    \figcaption{Diagrama de casos de uso do Supervisor da Biblioteca}
+    \label{fig:uml-supervisor}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor.}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Supervisor da Biblioteca (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}
+    \figcaption{Diagrama de atividades da consulta de disponibilidade e agendamento}
+    \label{fig:uml-01-usuario-consultar-e-agendar}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor.}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de atividades da consulta de disponibilidade e agendamento (gerar imagem PlantUML)}}
+
 
 % Fonte: docs/architecture/02-modelo-de-dominio.md e modelos implementados.
 \evidenciapendente{modelo de domínio ou diagrama de classes simplificado}

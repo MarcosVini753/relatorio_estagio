@@ -65,6 +65,17 @@ java -jar plantuml.jar -charset UTF-8 -tpng -o ../../figuras docs/diagrams
 
 O caminho de saída relativo é calculado a partir do diretório dos arquivos `.puml`. Revise as imagens geradas antes de versioná-las. A compilação do relatório não exige PlantUML: utiliza os PNGs já versionados. Consulte a [documentação oficial da linha de comando](https://plantuml.com/command-line).
 
+
+### Diagramas de casos de uso e atividades
+
+As fontes importadas estão em `docs/diagrams/casos-de-uso/` e `docs/diagrams/atividades/`. Para gerar somente as imagens destes grupos, execute na raiz:
+
+```sh
+bash scripts/render-diagramas-uml.sh /caminho/plantuml.jar
+```
+
+Os PNGs serão gravados em `figuras/diagramas/` com a mesma estrutura de subpastas. O script não sobrescreve o organograma ou a metodologia existentes. Os três casos de uso e o fluxo de agendamento integram a seção de modelagem; os dez fluxos restantes estão no apêndice de diagramas complementares. Enquanto faltarem PNGs, o LaTeX mantém marcadores de evidência. A origem exata está registrada em `docs/diagrams/ORIGEM.md`.
+
 ## Fontes do conteúdo
 
 - [Projeto acadêmico de estágio](https://github.com/MarcosVini753/Projeto_Estagio_UFAC)
