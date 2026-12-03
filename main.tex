@@ -4,6 +4,13 @@
 %
 % Compilação: pdfLaTeX -> Biber -> pdfLaTeX -> pdfLaTeX.
 
+% Compatibilidade com abnTeX2 1.9.7: a classe carrega internamente babel com
+% o alias obsoleto brazil, mesmo com brazilian nas opções abaixo.
+% Filtrar somente esse aviso da dependência; manter os demais diagnósticos.
+% Retirar o filtro quando a classe upstream deixar de carregar o alias.
+\RequirePackage{silence}
+\WarningFilter{babel}{Name 'brazil' is deprecated}
+
 \documentclass[
   12pt,
   openright,
@@ -69,7 +76,12 @@
 \frenchspacing
 \pretextual
 
+% A capa não integra a contagem das folhas. Desativar apenas sua âncora
+% de página para evitar duplicidade com a página 1 da folha de rosto.
+\hypersetup{pageanchor=false}
 \imprimircapa
+\clearpage
+\hypersetup{pageanchor=true}
 \imprimirfolhaderosto
 
 % Elementos pré-textuais na ordem do modelo Word institucional.

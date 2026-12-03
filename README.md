@@ -30,6 +30,27 @@ pdflatex -shell-escape main.tex
 pdflatex -shell-escape main.tex
 ```
 
+Alternativamente, o `latexmk` automatiza as passagens do pdfLaTeX e do Biber:
+
+```sh
+latexmk -pdf -shell-escape -interaction=nonstopmode -file-line-error main.tex
+```
+
+Para verificar os diagnósticos da última compilação antes da limpeza:
+
+```sh
+grep -nEi 'warning|error|undefined|overfull|underfull|fatal' main.log
+grep -nEi 'warn|error' main.blg
+```
+
+Depois de uma compilação bem-sucedida, `latexmk -c main.tex` remove arquivos auxiliares sem apagar o PDF. Use `latexmk -C main.tex` somente quando desejar também remover o PDF e reconstruí-lo.
+
+### Compatibilidade do template
+
+A classe abnTeX2 1.9.7 carrega internamente o alias de idioma `brazil`, depreciado nas versões recentes do Babel. O documento já declara `brazilian`; enquanto a classe não for atualizada, o pacote `silence` filtra exclusivamente esse aviso conhecido, sem alterar a língua, a classe instalada ou os demais diagnósticos. Se o pacote estiver ausente no TeX Live oficial, instale-o com `tlmgr install silence` (com privilégios de administrador, se necessário).
+
+A âncora automática de página do Hyperref é desativada somente durante a emissão da capa e reativada antes da folha de rosto. Isso evita a colisão de `page.1` sem alterar o contador das folhas ou desativar os demais links e marcadores.
+
 ## Fontes do conteúdo
 
 - [Projeto acadêmico de estágio](https://github.com/MarcosVini753/Projeto_Estagio_UFAC)
