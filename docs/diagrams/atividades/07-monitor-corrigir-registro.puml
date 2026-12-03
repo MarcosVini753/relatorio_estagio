@@ -1,0 +1,38 @@
+@startuml
+title Fluxo de Atividade - Monitor corrige registro de uso
+
+|Monitor|
+start
+:Acessa historico de uso da sala;
+note right
+  Supervisor da Biblioteca
+  também executa este fluxo.
+end note
+:Define filtros de busca;
+
+|Sistema|
+:Busca registros conforme filtros;
+:Exibe registros encontrados;
+
+|Monitor|
+:Seleciona registro com erro;
+:Altera os dados necessarios;
+:Informa justificativa da correcao;
+:Confirma alteracao;
+
+|Sistema|
+:Valida consistencia dos dados;
+
+if (Dados consistentes?) then (Sim)
+  :Salva correcao;
+  :Registra responsavel pela alteracao;
+  :Mantem historico de auditoria;
+  :Exibe confirmacao;
+  stop
+else (Nao)
+  :Exibe inconsistencias encontradas;
+  :Solicita ajuste dos dados;
+  stop
+endif
+
+@enduml
