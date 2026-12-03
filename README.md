@@ -51,6 +51,18 @@ A classe abnTeX2 1.9.7 carrega internamente o alias de idioma `brazil`, deprecia
 
 A âncora automática de página do Hyperref é desativada somente durante a emissão da capa e reativada antes da folha de rosto. Isso evita a colisão de `page.1` sem alterar o contador das folhas ou desativar os demais links e marcadores.
 
+## Diagramas PlantUML
+
+Os códigos-fonte editáveis ficam em `docs/diagrams/`, e as imagens utilizadas pelo LaTeX ficam em `figuras/`. Os arquivos têm o mesmo nome-base para facilitar a atualização: `metodologia.puml` → `metodologia.png` e `organograma.puml` → `organograma.png`.
+
+Para regenerar as imagens a partir da raiz do repositório, com Java, Graphviz e o arquivo `plantuml.jar` disponíveis:
+
+```sh
+java -jar plantuml.jar -charset UTF-8 -tpng -o ../../figuras docs/diagrams
+```
+
+O caminho de saída relativo é calculado a partir do diretório dos arquivos `.puml`. Revise as imagens geradas antes de versioná-las. A compilação do relatório não exige PlantUML: utiliza os PNGs já versionados. Consulte a [documentação oficial da linha de comando](https://plantuml.com/command-line).
+
 ## Fontes do conteúdo
 
 - [Projeto acadêmico de estágio](https://github.com/MarcosVini753/Projeto_Estagio_UFAC)

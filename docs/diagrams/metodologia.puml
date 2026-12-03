@@ -1,0 +1,44 @@
+@startuml
+skinparam backgroundColor white
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam defaultFontSize 14
+skinparam ArrowColor #315B7C
+skinparam ArrowThickness 1.3
+skinparam RoundCorner 8
+
+skinparam activity {
+    BackgroundColor #E8F1F8
+    BorderColor #315B7C
+    FontColor #17354D
+    DiamondBackgroundColor #F0F5FA
+    DiamondBorderColor #315B7C
+    DiamondFontColor #17354D
+    StartColor #315B7C
+    EndColor #315B7C
+}
+
+start
+
+:Identificação do problema;
+
+:Levantamento de requisitos;
+
+:Modelagem do sistema;
+
+:Prototipação das interfaces;
+
+repeat
+    :Implementação do sistema;
+
+    :Execução de testes;
+
+    backward:Revisões e correções;
+
+repeat while (Necessidade de ajustes?) is (Sim)
+-> Não;
+
+:Consolidação da documentação;
+
+stop
+@enduml
