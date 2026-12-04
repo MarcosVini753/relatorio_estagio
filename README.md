@@ -11,7 +11,8 @@ A organização dos capítulos segue o documento **ModelodeRelatoriodeEstagio_te
 - `capitulos/01-introducao.tex`: problema, objetivos, justificativa, metodologia e organização do estudo;
 - `capitulos/02-fundamentacao.tex`: embasamento teórico e referências do projeto acadêmico;
 - `capitulos/03-estagio.tex`: instituição, organização de trabalho, atividades e resultados técnicos;
-- `capitulos/04-consideracoes.tex`: estrutura provisória do capítulo de conclusão;
+- `capitulos/04-consideracoes.tex`: considerações finais e recomendações;
+- `capitulos/apendice-requisitos.tex` e `capitulos/apendice-guia.tex`: requisitos complementares e guia resumido de utilização;
 - `referencias_estagio.bib`: obras efetivamente citadas;
 - `abntex2-UFAC.sty` e `figuras/exefig.eps`: personalização visual original da UFAC.
 
@@ -78,12 +79,11 @@ O LaTeX usa os PNGs gerados e exibe marcadores provisórios enquanto faltarem im
 
 ## Pendências para conclusão
 
-1. Confirmar dados institucionais e eventual organograma oficial com a supervisão.
-2. Inserir capturas de tela reais, diagramas selecionados e fontes das ilustrações.
-3. Conferir evidências de testes e de validação com a biblioteca; não presumir implantação em produção.
-4. Completar o capítulo de considerações finais e recomendações, os apêndices e anexos provisórios.
-5. Preencher os placeholders de aprovação (data e banca), dedicatória, agradecimentos, epígrafe, resumo, abstract e palavras-chave em `pre-textuais.tex`.
-6. Revisar as listas automáticas de figuras, quadros e tabelas quando houver elementos com legendas nos capítulos.
+1. Inserir capturas reais dos protótipos históricos e das interfaces da aplicação (com dados fictícios), incluindo o relatório mensal e exemplo de exportação.
+2. Corrigir a pendência de formatação da aplicação e repetir as verificações; conferir resultados individuais dos testes e eventual validação com a biblioteca. A execução de 02/12/2026 aprovou as etapas de testes, navegador e construção do contêiner, mas falhou na formatação.
+3. Confirmar o período formal do estágio, os dados de aprovação e preencher agradecimentos; decidir sobre dedicatória e epígrafe.
+4. Revisar o resumo, abstract e conclusões após inserir as evidências definitivas.
+5. Compilar o PDF e conferir paginação, legibilidade dos diagramas, listas automáticas, referências e normalização.
 
 **Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. O commit que substituiu a seleção de perfil foi registrado em 29/09/2026 (`c13e167`). Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
 

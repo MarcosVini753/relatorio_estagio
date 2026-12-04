@@ -28,7 +28,7 @@ Desenvolver um sistema web para auxiliar o controle de utilização dos computad
 
 \section{Justificativa da pesquisa}\label{sec:justificativa}
 
-Foram realizados um total de 4.326 usos de computadores na Sala de Informática da Biblioteca Central da UFAC no ano de 2025.\footnote{Dados provenientes de um documento interno de acompanhamento quantitativo de usuários da Sala Virtual, referente a 2025, disponibilizado pela Biblioteca Central para consulta durante a execução do estágio. O valor corresponde ao total anual informado no documento.} Esse volume ajuda a dimensionar o trabalho de contabilização dos registros para a elaboração dos relatórios.
+Em 2025, a Sala de Informática da Biblioteca Central da UFAC registrou 4.326 atendimentos.\footnote{Dados provenientes de um documento interno de acompanhamento quantitativo de usuários da Sala Virtual, referente a 2025, disponibilizado pela Biblioteca Central para consulta durante a execução do estágio. O valor corresponde ao total anual informado no documento.} Esse volume ajuda a dimensionar o trabalho necessário para contabilizar os atendimentos ao longo do ano.
 
 Com o registro digital dos atendimentos, os quantitativos podem ser obtidos diretamente dos dados armazenados pelo sistema. A consulta de disponibilidade e o agendamento também auxiliam na organização do uso dos computadores.
 
@@ -38,19 +38,19 @@ Do ponto de vista acadêmico, o estágio possibilitou aplicar conhecimentos adqu
 
 \section{Metodologia}\label{sec:metodologia}
 
-O estágio teve natureza aplicada. A primeira etapa consistiu na análise das fichas de controle e dos relatórios utilizados pela biblioteca, juntamente com o levantamento das necessidades do setor. A partir dessas informações, foram definidos os requisitos e elaborados os diagramas e protótipos que orientaram a construção do sistema.
+O estágio teve caráter aplicado e partiu de uma conversa com a supervisão da biblioteca sobre o controle de uso dos computadores. A análise das fichas de controle e dos relatórios do setor forneceu subsídios para o levantamento de requisitos, a modelagem do sistema e a elaboração dos protótipos.
 
-O desenvolvimento ocorreu de forma incremental. Inicialmente, foram estruturados o banco de dados e o backend, seguidos pelas operações de reserva e utilização dos computadores. As interfaces dos perfis, o calendário operacional e os relatórios foram desenvolvidos e refinados ao longo dos incrementos. O controle de versões e a documentação acompanharam essas atividades.
+Adotou-se o desenvolvimento incremental, conforme a abordagem discutida por \textcite{sommerville2016}. A implementação começou pela estrutura do banco de dados e pelas regras de reserva e utilização dos computadores. A construção das interfaces, do calendário operacional e dos relatórios ocorreu em etapas sucessivas, acompanhadas de revisões, documentação e versionamento do código.
 
-Foram preparados testes de regras de negócio, APIs e fluxos de interface, utilizando dados fictícios em ambiente de desenvolvimento. As verificações permitiram identificar pontos de correção durante a implementação. A descrição das atividades e das evidências correspondentes encontra-se no Capítulo~\ref{cap:estagio}.
+Os testes acompanharam a implementação e abrangeram regras de negócio, interfaces de programação de aplicações (APIs) e fluxos de navegação, com dados fictícios em ambiente de desenvolvimento. As verificações orientaram as correções realizadas ao longo do trabalho. A descrição das atividades e das evidências correspondentes encontra-se no Capítulo~\ref{cap:estagio}.
 
 A Figura~\ref{fig:metodologia} sintetiza as etapas do desenvolvimento e o ciclo de revisões e correções.
 
 \begin{figure}[!htbp]
   \centering
-  \includegraphics[width=0.68\linewidth,height=0.62\textheight,keepaspectratio]{figuras/metodologia.png}
   \caption{Etapas metodológicas do desenvolvimento do sistema}
   \label{fig:metodologia}
+  \includegraphics[width=0.68\linewidth,height=0.62\textheight,keepaspectratio]{figuras/metodologia.png}
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{figure}

@@ -12,11 +12,11 @@ Um processo de software organiza as atividades necessárias à produção de um 
 
 \subsection{Engenharia de requisitos}
 
-Os requisitos funcionais descrevem os serviços que o sistema deve oferecer. Os não funcionais estabelecem propriedades de qualidade e restrições, como segurança, desempenho e usabilidade. A especificação dos requisitos deve favorecer sua compreensão e permitir a verificação do atendimento às necessidades identificadas \parencite{sommerville2016}. As regras de negócio, por sua vez, expressam condições próprias do domínio que devem ser respeitadas pelas operações do software.
+Os requisitos funcionais descrevem os serviços que o sistema deve oferecer. Os não funcionais estabelecem propriedades de qualidade e restrições, como segurança, desempenho e usabilidade. A especificação deve expressar as necessidades de maneira compreensível e verificável. A norma ISO/IEC/IEEE 29148:2018 fornece orientações para os processos de engenharia de requisitos ao longo do ciclo de vida do software \parencite{iso29148_2018}. As regras de negócio, por sua vez, expressam condições próprias do domínio que devem ser respeitadas pelas operações do software.
 
 \subsection{Modelagem de sistemas}
 
-A modelagem auxilia a compreensão do problema e a comunicação das decisões de projeto. Diagramas de casos de uso representam as interações entre atores e sistema; diagramas de atividades descrevem a sequência das operações e suas alternativas. O modelo de domínio representa as entidades relevantes e suas relações \parencite{sommerville2016}.
+A modelagem auxilia a compreensão do problema e a comunicação das decisões de projeto. A Linguagem de Modelagem Unificada (UML) estabelece uma notação para representar aspectos estruturais e comportamentais de sistemas \parencite{omgUml2017}. Os diagramas de casos de uso descrevem as interações dos atores com o sistema, enquanto os de atividades representam fluxos e decisões. Um modelo de domínio, por sua vez, identifica os conceitos relevantes e suas relações \parencite{sommerville2016}.
 
 \subsection{Testes de software}
 
@@ -38,7 +38,7 @@ A interface web utiliza HTML, CSS e JavaScript. Os templates do Django permitem 
 
 Um banco de dados relacional organiza os dados em tabelas, cujos registros podem estar relacionados por chaves. Restrições de integridade permitem rejeitar estados incompatíveis com as regras definidas para os dados \parencite{silberschatz2019}.
 
-O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. Suas transações permitem agrupar operações de maneira atômica, de modo que sejam confirmadas em conjunto ou desfeitas em caso de falha \parencite{postgresql17}. Esse recurso, associado aos mecanismos de controle de concorrência, contribui para preservar a integridade dos dados quando solicitações simultâneas modificam registros relacionados \parencite{silberschatz2019}.
+O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. Suas transações permitem agrupar operações de maneira atômica, de modo que sejam confirmadas em conjunto ou desfeitas em caso de falha \parencite{postgresql17}. Quando duas transações tentam alterar dados relacionados, mecanismos de isolamento e bloqueio ajudam a coordenar os acessos concorrentes. As restrições de integridade complementam esse controle, impedindo que uma operação confirme um estado inválido no banco de dados \parencite{silberschatz2019}.
 
 \section{Interação Humano-Computador e acessibilidade}\label{sec:ihc}
 

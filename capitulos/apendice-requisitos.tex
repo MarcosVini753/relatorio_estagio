@@ -1,0 +1,34 @@
+Este documento complementa os Quadros~\ref{qua:requisitos-funcionais} e~\ref{qua:requisitos-nao-funcionais}. A síntese foi elaborada para o relatório a partir da documentação de produto e arquitetura da revisão \texttt{6c8af4a} do sistema. Os identificadores são os mesmos empregados no Capítulo~\ref{cap:estagio}.
+
+\section{Finalidade e atores}
+
+O sistema deve registrar a utilização dos computadores da Sala de Informática e produzir informações para acompanhamento operacional e gerencial. O Usuário da Sala realiza consultas, reservas e operações de utilização. O Monitor da Sala acompanha os atendimentos e as ocorrências e pode corrigir registros. O Supervisor da Biblioteca possui as funções operacionais e as de configuração, inventário e relatórios.
+
+\section{Regras de negócio}
+
+\begin{enumerate}
+  \item A disponibilidade pode ser consultada para hoje ou amanhã. O uso imediato é restrito ao dia atual e as reservas antecipadas devem utilizar horários futuros de hoje ou do dia seguinte.
+  \item As reservas são compostas por intervalos consecutivos de 15 minutos e devem respeitar uma janela de funcionamento da sala, sem sobreposição com outros compromissos válidos.
+  \item Um usuário pode manter somente uma sessão ativa. Um computador não pode possuir mais de uma alocação ativa.
+  \item A troca de equipamento deve preservar a sessão, encerrando a alocação anterior e criando uma nova.
+  \item Computadores em manutenção ou inativos não podem receber novas reservas ou alocações.
+  \item Correções administrativas e encerramentos em nome de terceiros devem registrar justificativa e auditoria.
+  \item As configurações de turnos e políticas de reserva preservam as referências históricas dos registros que as utilizaram.
+  \item Os relatórios são calculados a partir dos registros de utilização. Uma visita corresponde a uma sessão iniciada no período, independentemente do número de computadores utilizados durante essa sessão.
+\end{enumerate}
+
+\section{Critérios de aceitação}
+
+Os critérios operacionais abaixo complementam os requisitos e orientam verificações; não representam resultados individuais de testes.
+
+\begin{itemize}
+  \item RF-01 e RNF-01: uma conta deve acessar apenas as operações autorizadas para o seu perfil; credenciais inválidas não devem permitir acesso.
+  \item RF-02 a RF-04 e RNF-03: devem ser rejeitadas datas fora da janela permitida, reservas conflitantes e entradas em equipamento indisponível.
+  \item RF-05 e RF-06: uma troca deve manter o mesmo atendimento; ao encerrar uma sessão, a alocação ativa deve ser finalizada.
+  \item RF-07 a RF-11 e RNF-04: ocorrências e correções devem preservar o histórico e respeitar as permissões de acesso.
+  \item RF-12 a RF-14: configurações devem respeitar as regras de vigência e disponibilidade.
+  \item RF-15 e RF-16: os quantitativos e exportações devem ser coerentes com as sessões e os parâmetros selecionados.
+  \item RNF-05 a RNF-08: devem ser verificadas navegação responsiva, acessibilidade, consultas e organização dos módulos; critérios quantitativos adicionais dependem de avaliação específica.
+\end{itemize}
+
+A documentação técnica completa e versionada encontra-se no repositório da aplicação: \url{https://github.com/MarcosVini753/estagio/tree/6c8af4a34445ee45cec869c922d35b105c0bc2c9/docs}.
