@@ -211,7 +211,7 @@ Outra decisão foi separar o calendário operacional dos turnos utilizados nos r
 
 Com as operações do backend definidas, foram construídas as interfaces com Django Templates, HTMX, Alpine.js e Tailwind CSS. A navegação foi organizada conforme as tarefas de cada perfil, com ajustes para utilização em computadores e dispositivos móveis.
 
-A evolução do sistema incluiu a autenticação local por CPF ou matrícula e senha, utilizando sessões do Django. O commit dessa mudança foi registrado em 29 de setembro de 2026, após a última data das fichas de frequência consultadas. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
+A evolução do sistema incluiu a autenticação local por CPF ou matrícula e senha, utilizando sessões do Django. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
 
 A construção dos relatórios partiu da organização dos quantitativos empregados pela biblioteca. Em vez de armazenar totais digitados separadamente, o sistema calcula as visões diária, mensal e anual a partir dos registros de uso. As páginas, APIs e exportações em CSV, XLSX e PDF utilizam a mesma camada de geração, de forma que uma correção de registro seja refletida nas diferentes saídas. O relatório mensal preserva a matriz de dias e turnos utilizada no setor.
 
