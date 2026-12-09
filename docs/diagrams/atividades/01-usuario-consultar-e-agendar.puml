@@ -1,53 +1,53 @@
 @startuml
-title Fluxo de Atividade - Consultar disponibilidade e agendar computador
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam padding 3
+skinparam activity {
+  RoundCorner 6
+}
+skinparam ConditionEndStyle diamond
+skinparam dpi 180
 
-|Usuario da Sala|
+|Usuário da Sala|
 start
-:Acessa a area de computadores;
-:Escolhe consultar dia atual ou dia seguinte;
+:Acessa a área de computadores e\nseleciona hoje ou amanhã;
 
 |Sistema|
-:Resolve excecao, horario temporario ou regular;
+:Resolve exceção, horário\ntemporário ou regular;
 if (Sala fechada?) then (Sim)
-  :Exibe motivo, janelas vazias e avisos ativos;
+  :Exibe motivo, janelas vazias\ne avisos ativos;
   stop
-else (Nao)
-  :Exibe origem, janelas e avisos ativos;
+else (Não)
 endif
-:Carrega computadores cadastrados;
-:Verifica status dos computadores;
-:Verifica horarios ocupados e agendados;
-:Exibe computadores e horarios disponiveis;
+:Exibe origem, janelas\ne avisos ativos;
+:Carrega computadores e verifica\nestados, ocupações e reservas;
+:Exibe computadores e\nhorários disponíveis;
 
-|Usuario da Sala|
-if (Deseja agendar?) then (Sim)
-  :Seleciona computador;
-  :Seleciona inicio alinhado;
-  :Seleciona quantidade de slots consecutivos;
-
-  |Sistema|
-  :Valida se a data e hoje ou amanha;
-  if (Data valida?) then (Sim)
-    :Calcula fim por slot_count x 15 minutos;
-    :Valida todo o intervalo na mesma janela operacional;
-    :Verifica reservas e sessoes planejadas do computador e usuario;
-    if (Intervalo ainda disponivel?) then (Sim)
-      :Registra reserva e deadlines de tres minutos;
-      :Exibe confirmacao;
-      stop
-    else (Nao)
-      :Informa que o intervalo ficou indisponivel;
-      :Retorna a consulta de horarios;
-      stop
-    endif
-   else (Nao)
-     :Informa que agendamento e permitido apenas para hoje ou amanha;
-     stop
-   endif
-
-else (Nao)
+|Usuário da Sala|
+if (Deseja apenas consultar?) then (Sim)
   :Encerra consulta;
   stop
+else (Não)
 endif
+:Seleciona computador, início alinhado\ne quantidade de intervalos consecutivos;
 
+|Sistema|
+:Valida a data selecionada;
+if (Data inválida?) then (Sim)
+  :Informa que a reserva é permitida\napenas para hoje ou amanhã;
+  stop
+else (Não)
+endif
+:Calcula fim (quantidade de\nintervalos × 15 minutos);
+:Valida toda a reserva na\nmesma janela operacional;
+:Verifica reservas e sessões planejadas\ndo computador e do usuário;
+if (Intervalo indisponível?) then (Sim)
+  :Informa indisponibilidade e\nretorna à consulta de horários;
+  stop
+else (Não)
+endif
+:Registra reserva e prazos\nde tolerância de três minutos;
+:Exibe confirmação;
+stop
 @enduml
