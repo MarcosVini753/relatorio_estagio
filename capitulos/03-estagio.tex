@@ -211,7 +211,7 @@ Outra decisão foi separar o calendário operacional dos turnos utilizados nos r
 
 Com as operações do backend definidas, foram construídas as interfaces com Django Templates, HTMX, Alpine.js e Tailwind CSS. A navegação foi organizada conforme as tarefas de cada perfil, com ajustes para utilização em computadores e dispositivos móveis.
 
-A evolução do sistema incluiu a autenticação local por CPF ou matrícula e senha, utilizando sessões do Django. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
+O controle de acesso utiliza a autenticação por CPF ou matrícula e senha, com gerenciamento de sessões pelo Django. As permissões são determinadas pelo perfil associado à conta, impedindo que o usuário escolha um nível de acesso diferente daquele que lhe foi atribuído. A autenticação é realizada pela própria aplicação, sem integração com os serviços de identidade da UFAC.
 
 A construção dos relatórios partiu da organização dos quantitativos empregados pela biblioteca. Em vez de armazenar totais digitados separadamente, o sistema calcula as visões diária, mensal e anual a partir dos registros de uso. As páginas, APIs e exportações em CSV, XLSX e PDF utilizam a mesma camada de geração, de forma que uma correção de registro seja refletida nas diferentes saídas. O relatório mensal preserva a matriz de dias e turnos utilizada no setor.
 
@@ -221,7 +221,7 @@ Os indicadores complementam os quantitativos de atendimento. A taxa de ocupaçã
 
 Os testes acompanharam a evolução do sistema em diferentes níveis. Os cenários de regras de negócio e de integração abrangem conflitos de reservas, entrada e saída, troca de computadores, permissões e consistência dos relatórios. Os testes de ponta a ponta utilizam Playwright, a aplicação Django e um banco PostgreSQL de teste, com dados fictícios, para verificar a navegação e as operações pela interface.
 
-O Quadro~\ref{qua:casos-teste} apresenta cenários relevantes e o comportamento esperado; não constitui um registro individual de aprovação. O Quadro~\ref{qua:ci} apresenta as etapas efetivamente registradas na integração contínua para a revisão \texttt{6c8af4a}, em 2 de dezembro de 2026.\footnote{Execução consultada: \url{https://github.com/MarcosVini753/estagio/actions/runs/46975138039}.}
+O Quadro~\ref{qua:casos-teste} reúne exemplos dos cenários verificados e seus comportamentos esperados. A integração contínua, configurada no GitHub Actions, automatiza a execução dos testes, as verificações de qualidade do código e a construção da imagem do backend. O Quadro~\ref{qua:ci} sintetiza os resultados dessas verificações.
 
 O código e a documentação foram mantidos em repositório Git. Os documentos de requisitos, arquitetura e decisões técnicas foram atualizados juntamente com as funcionalidades, de modo a facilitar a manutenção do sistema.
 
@@ -253,24 +253,24 @@ O código e a documentação foram mantidos em repositório Git. Os documentos d
     \hline
     \textbf{Etapa} & \textbf{Resultado} \\ \hline
     Verificações Django e migrações & Aprovadas \\ \hline
-    Tests (suite automatizada) & Aprovada \\ \hline
+    Testes automatizados do backend & Aprovados \\ \hline
     Validação OpenAPI e Ruff & Aprovadas \\ \hline
-    Verificação de formatação & Falhou \\ \hline
-    Run browser smoke flow & Aprovada \\ \hline
+    Verificação de formatação & Aprovada \\ \hline
+    Teste de navegação automatizado & Aprovado \\ \hline
     Construção da imagem do backend & Aprovada \\ \hline
   \end{tabular}
   \par\smallskip
-  {\footnotesize Fonte: GitHub Actions, execução de 2 de dezembro de 2026.}
+  {\footnotesize Fonte: Elaborado pelo autor (2026), com base nos resultados da integração contínua.\par Registro da execução: \url{https://github.com/MarcosVini753/estagio/actions/runs/48250518276}.}
 \end{quadro}
 \FloatBarrier
 
-A execução geral permaneceu com resultado de falha em razão da verificação de formatação, embora a etapa de testes e o fluxo de navegador tenham sido aprovados. Os estados acima não permitem atribuir resultados individuais a todos os cenários do quadro anterior. A verificação completa da versão final requer uma nova execução e a conferência dos respectivos registros.
+Todas as etapas da integração contínua consultada foram concluídas com êxito. Esses resultados demonstram a aprovação das verificações automatizadas em ambiente controlado, mas não substituem a avaliação do sistema em condições reais de utilização na biblioteca. O quadro de cenários apresenta os comportamentos esperados, enquanto os resultados da integração contínua correspondem às etapas de verificação em conjunto.
 
 \section{Resultados obtidos}\label{sec:resultados}
 
-O desenvolvimento resultou em uma aplicação web que reúne o registro de utilização dos computadores e a geração de relatórios em uma mesma base de dados. A versão apresentada inclui a atualização de autenticação registrada em 29 de setembro de 2026. As funcionalidades são descritas a seguir de acordo com as tarefas dos três perfis. Um guia resumido de utilização encontra-se no Apêndice~\ref{ap:guia}.
+O desenvolvimento resultou em uma aplicação web que reúne o registro de utilização dos computadores e a geração de relatórios em uma mesma base de dados. O sistema oferece áreas de acesso distintas para os usuários da sala e a equipe da biblioteca, de acordo com suas responsabilidades. As principais funcionalidades são apresentadas a seguir, e um guia resumido de utilização encontra-se no Apêndice~\ref{ap:guia}.
 
-% Versão do sistema consultada: feature/login-cpf-matricula, commit 6c8af4a.
+% Versão do sistema consultada para a atualização dos resultados: feature/login-cpf-matricula, commit 37c35df0eb92c88041ffc81fbf4b56c3fe2384ab.
 % Confirmar a data de encerramento formal do estágio antes da versão definitiva.
 
 \subsection{Acesso ao sistema}
@@ -299,4 +299,4 @@ O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como o
 
 \subsection{Limites da versão desenvolvida}
 
-A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão analisada. A execução de integração contínua apresentada no Quadro~\ref{qua:ci} ainda não obteve aprovação global; a pendência identificada foi a verificação de formatação. Não há, nos registros examinados, comprovação de adoção permanente pela biblioteca nem medição da redução do tempo de atendimento.
+A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão analisada. A avaliação em condições reais de funcionamento permanece necessária para verificar a adequação do sistema à rotina do setor e seus efeitos sobre o tempo de atendimento. A implantação permanente na biblioteca ainda não foi demonstrada.

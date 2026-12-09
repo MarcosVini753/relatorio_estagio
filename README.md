@@ -80,12 +80,12 @@ O LaTeX usa os PNGs gerados e exibe marcadores provisórios enquanto faltarem im
 ## Pendências para conclusão
 
 1. Inserir capturas reais dos protótipos históricos e das interfaces da aplicação (com dados fictícios), incluindo o relatório mensal e exemplo de exportação.
-2. Corrigir a pendência de formatação da aplicação e repetir as verificações; conferir resultados individuais dos testes e eventual validação com a biblioteca. A execução de 02/12/2026 aprovou as etapas de testes, navegador e construção do contêiner, mas falhou na formatação.
+2. Conferir resultados individuais dos testes, repetir as verificações caso haja novas alterações e avaliar eventual validação com a biblioteca. A [execução de integração contínua consultada](https://github.com/MarcosVini753/estagio/actions/runs/48250518276) foi aprovada em todas as etapas.
 3. Confirmar o período formal do estágio, os dados de aprovação e preencher agradecimentos; decidir sobre dedicatória e epígrafe.
 4. Revisar o resumo, abstract e conclusões após inserir as evidências definitivas.
 5. Compilar o PDF e conferir paginação, legibilidade dos diagramas, listas automáticas, referências e normalização.
 
-**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. O commit que substituiu a seleção de perfil foi registrado em 29/09/2026 (`c13e167`). Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
+**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
 
 ## Elementos antes do sumário
 
