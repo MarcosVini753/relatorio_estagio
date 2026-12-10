@@ -126,7 +126,7 @@ Os diagramas de casos de uso sintetizam as operações dos três perfis. A Figur
     \centering
     \figcaption{Diagrama de casos de uso do Usuário da Sala}
     \label{fig:uml-usuario}
-    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/usuario.png}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/usuario.png}
     \par\smallskip
     {\footnotesize Fonte: Elaborado pelo autor (2026).}
   \end{minipage}\par
@@ -137,7 +137,7 @@ Os diagramas de casos de uso sintetizam as operações dos três perfis. A Figur
     \centering
     \figcaption{Diagrama de casos de uso do Monitor da Sala}
     \label{fig:uml-monitor-da-sala}
-    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/monitor-da-sala.png}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/monitor-da-sala.png}
     \par\smallskip
     {\footnotesize Fonte: Elaborado pelo autor (2026).}
   \end{minipage}\par
@@ -148,7 +148,7 @@ Os diagramas de casos de uso sintetizam as operações dos três perfis. A Figur
     \centering
     \figcaption{Diagrama de casos de uso do Supervisor da Biblioteca}
     \label{fig:uml-supervisor}
-    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/supervisor.png}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/supervisor.png}
     \par\smallskip
     {\footnotesize Fonte: Elaborado pelo autor (2026).}
   \end{minipage}\par
@@ -159,7 +159,7 @@ Os diagramas de casos de uso sintetizam as operações dos três perfis. A Figur
     \centering
     \figcaption{Diagrama de atividades da consulta de disponibilidade e agendamento}
     \label{fig:uml-01-usuario-consultar-e-agendar}
-    \includegraphics[width=\linewidth,height=0.72\textheight,keepaspectratio]{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}
     \par\smallskip
     {\footnotesize Fonte: Elaborado pelo autor (2026).}
   \end{minipage}\par
@@ -184,19 +184,39 @@ O modelo conceitual da Figura~\ref{fig:modelo-dominio} reúne as entidades que s
 
 Os primeiros protótipos foram construídos em HTML, CSS e JavaScript para explorar a consulta de computadores, a seleção de horários e a navegação entre as áreas de acompanhamento da equipe. A proposta de interface privilegiou o uso em dispositivos móveis. O protótipo serviu de referência visual para a aplicação definitiva, na qual a disponibilidade, as reservas e os estados das sessões passaram a ser obtidos dos serviços do backend, em vez de dados simulados.
 
-% Fonte: docs/product/06-prototipo.md.
+% Capturas do protótipo navegável em prototipos/index.html no repositório do sistema.
 A Figura~\ref{fig:prototipo-consulta-computadores} apresenta a tela de consulta na versão para computador. As abas permitem alternar entre hoje e amanhã, e as etiquetas identificam a situação de cada equipamento.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
   \figcaption{Protótipo da tela de consulta de computadores}
   \label{fig:prototipo-consulta-computadores}
-  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/prototipo-consulta-computadores.png}
+  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figuras/evidencias/prototipo-consulta-interface.png}
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{minipage}\par\medskip
 
-\evidenciapendente{capturas dos protótipos de reserva e da área de acompanhamento}
+Na Figura~\ref{fig:prototipo-reserva}, a tela de agendamento apresenta os horários disponíveis e permite selecionar a duração em blocos consecutivos de 15 minutos. No protótipo, esse fluxo foi demonstrado para o dia seguinte.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Protótipo da seleção de horário e duração da reserva}
+  \label{fig:prototipo-reserva}
+  \includegraphics[width=0.72\linewidth,height=0.78\textheight,keepaspectratio]{figuras/evidencias/prototipo-reserva.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+A Figura~\ref{fig:prototipo-acompanhamento} apresenta a tela de indicadores do Supervisor. Os totais de uso, a ocupação e as ocorrências foram simulados para avaliar como essas informações poderiam ser organizadas na interface.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Protótipo da tela de acompanhamento do Supervisor}
+  \label{fig:prototipo-acompanhamento}
+  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figuras/evidencias/prototipo-acompanhamento.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
 
 \subsection{Arquitetura e implementação do sistema}
 
@@ -309,7 +329,7 @@ A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade d
   \centering
   \figcaption{Consulta de disponibilidade dos computadores}
   \label{fig:sistema-consulta}
-  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-consulta.png}
+  \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-consulta.png}
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{minipage}\par\medskip
@@ -342,7 +362,7 @@ A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em 
   \centering
   \figcaption{Painel operacional do Monitor da Sala}
   \label{fig:sistema-monitor}
-  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-monitor.png}
+  \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-monitor.png}
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{minipage}\par\medskip
