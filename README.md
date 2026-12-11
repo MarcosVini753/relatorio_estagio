@@ -79,10 +79,10 @@ O LaTeX usa os PNGs gerados e exibe marcadores provisórios enquanto faltarem im
 
 ## Pendências para conclusão
 
-1. Inserir capturas reais dos protótipos históricos e das interfaces da aplicação (com dados fictícios), incluindo o relatório mensal e exemplo de exportação.
-2. Conferir resultados individuais dos testes, repetir as verificações caso haja novas alterações e avaliar eventual validação com a biblioteca. A [execução de integração contínua consultada](https://github.com/MarcosVini753/estagio/actions/runs/48250518276) foi aprovada em todas as etapas.
+1. As capturas dos protótipos e da aplicação, incluindo o relatório mensal, já foram inseridas. Acrescentar exemplo visual de exportação e dos indicadores, se disponível.
+2. A [execução de integração contínua consultada](https://github.com/MarcosVini753/estagio/actions/runs/48250518276) foi aprovada: 330 testes do backend sem falhas, um cenário ignorado na suíte padrão e um teste de navegador aprovado separadamente. O relatório relaciona casos selecionados às asserções do código; os logs não fornecem resultados individuais. Avaliar eventual validação com a biblioteca.
 3. Confirmar o período formal do estágio, os dados de aprovação e preencher agradecimentos; decidir sobre dedicatória e epígrafe.
-4. Revisar o resumo, abstract e conclusões após inserir as evidências definitivas.
+4. Resumo e abstract foram revisados; revisar as conclusões após eventual validação institucional.
 5. Compilar o PDF e conferir paginação, legibilidade dos diagramas, listas automáticas, referências e normalização.
 
 **Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
@@ -90,3 +90,5 @@ O LaTeX usa os PNGs gerados e exibe marcadores provisórios enquanto faltarem im
 ## Elementos antes do sumário
 
 O arquivo `pre-textuais.tex` preserva a ordem do modelo Word: termo de aprovação, dedicatória, agradecimentos, epígrafe, resumo, abstract, listas de figuras, quadros e tabelas, além da lista de siglas. Os campos entre colchetes são **placeholders**, não informações definitivas. As listas de ilustrações são geradas pelo LaTeX conforme figuras, quadros e tabelas forem incluídos. Para um quadro, use o ambiente `quadro` com `\\caption{...}`.
+
+A auditoria das referências e das evidências de testes está registrada em [`docs/revisao-referencias-testes.md`](docs/revisao-referencias-testes.md).

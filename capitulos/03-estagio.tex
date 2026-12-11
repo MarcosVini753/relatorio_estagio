@@ -252,27 +252,27 @@ Os indicadores complementam os quantitativos de atendimento. A taxa de ocupaçã
 
 Os testes acompanharam a evolução do sistema em diferentes níveis. Os cenários de regras de negócio e de integração abrangem conflitos de reservas, entrada e saída, troca de computadores, permissões e consistência dos relatórios. Os testes de ponta a ponta utilizam Playwright, a aplicação Django e um banco PostgreSQL de teste, com dados fictícios, para verificar a navegação e as operações pela interface.
 
-O Quadro~\ref{qua:casos-teste} reúne exemplos dos cenários verificados e seus comportamentos esperados. A integração contínua, configurada no GitHub Actions, automatiza a execução dos testes, as verificações de qualidade do código e a construção da imagem do backend. O Quadro~\ref{qua:ci} sintetiza os resultados dessas verificações.
+O Quadro~\ref{qua:casos-teste} apresenta cenários de teste selecionados, os resultados esperados e os resultados sustentados pela execução automatizada e pelas verificações presentes no código dos testes. A integração contínua, configurada no GitHub Actions, automatiza a execução dos testes, as verificações de qualidade do código e a construção da imagem do backend. O Quadro~\ref{qua:ci} sintetiza os resultados dessas verificações.
 
 O código e a documentação foram mantidos em repositório Git. Os documentos de requisitos, arquitetura e decisões técnicas foram atualizados juntamente com as funcionalidades, de modo a facilitar a manutenção do sistema.
 
 \begin{quadro}[htbp]
   \centering
-  \caption{Cenários de teste selecionados e comportamento esperado}
+  \caption{Cenários de teste selecionados e resultados}
   \label{qua:casos-teste}
   \small
-  \begin{tabular}{|p{0.30\linewidth}|p{0.62\linewidth}|}
+  \begin{tabular}{|p{0.25\linewidth}|p{0.32\linewidth}|p{0.33\linewidth}|}
     \hline
-    \textbf{Cenário} & \textbf{Comportamento esperado} \\ \hline
-    Reservas simultâneas (RF-03, RNF-03) & Impedir a confirmação de intervalos conflitantes para o mesmo computador ou usuário. \\ \hline
-    Troca de equipamento (RF-05) & Encerrar a alocação anterior e registrar a nova na mesma sessão. \\ \hline
-    Encerramento de sessão (RF-06) & Registrar a saída e liberar a alocação sem duplicar o encerramento. \\ \hline
-    Controle de acesso (RF-01, RNF-01) & Restringir as operações ao perfil da conta autenticada. \\ \hline
-    Relatório mensal (RF-15) & Consolidar as sessões por dia e turno, sem contar uma troca como outra visita. \\ \hline
-    Exportação (RF-16) & Produzir arquivos a partir da projeção de dados correspondente aos parâmetros selecionados. \\ \hline
+    \textbf{Cenário} & \textbf{Resultado esperado} & \textbf{Resultado verificado} \\ \hline
+    Reservas simultâneas (RF-03, RNF-03) & Impedir a confirmação de reservas conflitantes. & Uma reserva confirmada e uma solicitação rejeitada por conflito. \\ \hline
+    Troca de computador (RF-05) & Preservar a sessão e registrar a nova alocação. & Duas alocações na mesma sessão, com o prazo original mantido. \\ \hline
+    Encerramento de sessão (RF-06) & Encerrar a sessão e a alocação, sem duplicidade. & Sessão encerrada e nova tentativa rejeitada (HTTP 409). \\ \hline
+    Controle de acesso (RF-01, RNF-01) & Identificar o perfil da conta e restringir acessos indevidos. & Login por CPF ou matrícula com perfil esperado; acesso do Monitor aos relatórios negado (HTTP 403). \\ \hline
+    Relatório mensal (RF-15) & Contabilizar os atendimentos por dia e turno sem duplicar trocas. & Quatro atendimentos e três usuários distintos no cenário fictício; uma troca contada como uma visita. \\ \hline
+    Exportação (RF-16) & Gerar arquivos nos formatos previstos. & Respostas CSV e estruturas XLSX e PDF verificadas pelos testes de exportação. \\ \hline
   \end{tabular}
   \par\smallskip
-  {\footnotesize Fonte: Elaborado pelo autor (2026), com base na estratégia de testes do sistema.}
+  {\footnotesize Fonte: Elaborado pelo autor (2026), com base nas asserções dos testes e na execução da CI de 9 de dezembro de 2026. Os logs disponíveis registram o resultado agregado da suíte.}
 \end{quadro}
 
 \begin{quadro}[htbp]
@@ -284,10 +284,10 @@ O código e a documentação foram mantidos em repositório Git. Os documentos d
     \hline
     \textbf{Etapa} & \textbf{Resultado} \\ \hline
     Verificações Django e migrações & Aprovadas \\ \hline
-    Testes automatizados do backend & Aprovados \\ \hline
+    Testes automatizados do backend & 330 aprovados; 1 ignorado \\ \hline
     Validação OpenAPI e Ruff & Aprovadas \\ \hline
     Verificação de formatação & Aprovada \\ \hline
-    Teste de navegação automatizado & Aprovado \\ \hline
+    Teste de navegação automatizado & 1 aprovado \\ \hline
     Construção da imagem do backend & Aprovada \\ \hline
   \end{tabular}
   \par\smallskip
@@ -295,7 +295,7 @@ O código e a documentação foram mantidos em repositório Git. Os documentos d
 \end{quadro}
 \FloatBarrier
 
-Todas as etapas da integração contínua consultada foram concluídas com êxito. Esses resultados demonstram a aprovação das verificações automatizadas em ambiente controlado, mas não substituem a avaliação do sistema em condições reais de utilização na biblioteca. O quadro de cenários apresenta os comportamentos esperados, enquanto os resultados da integração contínua correspondem às etapas de verificação em conjunto.
+Na execução de 9 de dezembro de 2026, o Django identificou 331 testes: 330 foram concluídos sem falhas e um foi ignorado na suíte padrão. O cenário de navegação com Playwright, configurado para execução separada, foi aprovado no respectivo job. As três etapas da integração contínua foram concluídas com sucesso no commit 37c35df da aplicação. Os resultados do Quadro~\ref{qua:casos-teste} são reconstruídos a partir das asserções dos casos selecionados no mesmo commit e da aprovação agregada da suíte, pois o log não identifica individualmente cada teste. A verificação automatizada não substitui a avaliação em condições reais de uso.
 
 \section{Resultados obtidos}\label{sec:resultados}
 
@@ -308,7 +308,7 @@ O desenvolvimento resultou em uma aplicação web que reúne o registro de utili
 
 A tela inicial permite que o usuário informe CPF ou matrícula e senha. Após a autenticação, a aplicação direciona a pessoa à área correspondente ao perfil da sua conta.
 
-A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada.
+A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada, correspondente ao requisito RF-01.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
@@ -323,7 +323,7 @@ A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada.
 
 Na área do Usuário da Sala, é possível consultar os computadores, verificar os horários disponíveis e reservar um equipamento para hoje ou amanhã. A utilização imediata ocorre no dia corrente. Durante o atendimento, o usuário pode consultar sua sessão, trocar de computador, informar um problema ou registrar a saída.
 
-A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade do dia. Na Figura~\ref{fig:sistema-reserva}, o usuário selecionou um horário de início e pode escolher a duração antes de confirmar a reserva. A Figura~\ref{fig:sistema-sessao} mostra a sessão em andamento, com o horário de entrada, a saída planejada e as ações disponíveis.
+A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade do dia (RF-02). Na Figura~\ref{fig:sistema-reserva}, o usuário selecionou um horário de início e pode escolher a duração antes de confirmar a reserva (RF-03). A Figura~\ref{fig:sistema-sessao} mostra a sessão em andamento, com o horário de entrada, a saída planejada e as ações disponíveis.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
@@ -380,7 +380,7 @@ A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em 
 
 O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como os indicadores de utilização e as opções de exportação. O relatório mensal consolida os atendimentos por dia e turno, mantendo a organização do modelo reproduzido no Anexo~\ref{anexo:quantitativo}. A diferença está na origem dos valores: no processo anterior, a equipe contabilizava as fichas e transcrevia os totais; na aplicação, os quantitativos são calculados a partir das sessões registradas. As exportações são produzidas a partir dos mesmos dados exibidos na interface, sem exigir um novo lançamento manual.
 
-A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fictícios. A tela reúne os filtros de período, os indicadores resumidos, a tabela por dia e turno e as opções de exportação.
+A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fictícios (RF-15 e RF-16). A tela reúne os filtros de período, os indicadores resumidos, a tabela por dia e turno e as opções de exportação. A verificação do relatório mensal incluiu um cenário com quatro atendimentos de três usuários distintos, uma troca de equipamento e uma sessão cancelada: o total de atendimentos permaneceu igual a quatro, sem contar a troca como uma nova visita. Os testes de exportação também verificaram a geração dos formatos CSV, XLSX e PDF.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
@@ -390,6 +390,31 @@ A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fict�
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{minipage}\par\medskip
+
+\subsection{Atendimento aos objetivos}
+
+O Quadro~\ref{qua:objetivos-resultados} relaciona os objetivos específicos apresentados na Seção~\ref{sec:objetivos} às atividades e aos resultados do desenvolvimento. A comparação considera a versão demonstrada do sistema e as evidências disponíveis, não a sua adoção definitiva pela biblioteca.
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Relação entre os objetivos específicos e os resultados alcançados}
+  \label{qua:objetivos-resultados}
+  \small
+  \begin{tabular}{|p{0.39\linewidth}|p{0.53\linewidth}|}
+    \hline
+    \textbf{Objetivo específico} & \textbf{Resultado e evidência} \\ \hline
+    Analisar o atendimento e levantar requisitos. & Análise dos documentos do setor e especificação de requisitos (Quadros~\ref{qua:requisitos-funcionais} e~\ref{qua:requisitos-nao-funcionais}). \\ \hline
+    Modelar processos, dados e interfaces. & Diagramas UML, modelo de domínio e protótipos apresentados na seção de atividades. \\ \hline
+    Implementar autenticação, reservas e registros de utilização. & Áreas de acesso, consulta, reserva e sessão de uso (Figuras~\ref{fig:sistema-login} a~\ref{fig:sistema-sessao}). \\ \hline
+    Desenvolver acompanhamento, relatórios e indicadores. & Painel operacional, configurações e relatório mensal (Figuras~\ref{fig:sistema-monitor} a~\ref{fig:sistema-relatorio-mensal}). \\ \hline
+    Realizar testes e documentar o sistema. & Testes automatizados, integração contínua e documentos complementares (Quadros~\ref{qua:casos-teste} e~\ref{qua:ci}). \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+\FloatBarrier
+
+Em relação ao problema inicial, a contribuição central está na substituição, dentro da aplicação, das etapas de contagem e transcrição manual por consultas aos registros digitais. A organização por dia e turno foi preservada, o que permite comparar os quantitativos produzidos com o modelo utilizado pela biblioteca. A geração automática é demonstrada na versão desenvolvida; a redução do tempo de trabalho e a adequação dos relatórios à rotina real ainda dependem de avaliação no setor.
 
 \subsection{Limites da versão desenvolvida}
 

@@ -22,6 +22,12 @@ A modelagem auxilia a compreensão do problema e a comunicação das decisões d
 
 Os testes permitem verificar o comportamento do software diante das condições previstas nos requisitos. Testes de unidades, de integração e de ponta a ponta examinam diferentes níveis da aplicação. A verificação busca identificar se o produto atende às especificações, enquanto a validação considera sua adequação às necessidades dos usuários \parencite{sommerville2016}.
 
+\subsection{Versionamento e integração contínua}
+
+O controle de versões registra as alterações realizadas nos arquivos de um projeto, permitindo consultar versões anteriores e acompanhar a evolução do código. O Git é um sistema distribuído de controle de versões, no qual o histórico do projeto pode ser mantido localmente e compartilhado por meio de repositórios remotos \parencite{chaconStraub2014}.
+
+A integração contínua associa a integração frequente de alterações a verificações automatizadas, como a construção da aplicação e a execução de testes, para detectar problemas de integração mais cedo \parencite{fowlerCI2024}. Essas verificações ajudam a identificar regressões durante o desenvolvimento, mas não substituem a avaliação do sistema pelos usuários.
+
 \section{Desenvolvimento Web}\label{sec:arquitetura}
 
 Uma aplicação web é acessada por meio de um navegador que envia requisições a um servidor. O servidor processa as operações e fornece respostas, podendo consultar um banco de dados. A separação entre apresentação, regras de negócio e persistência facilita a organização e a manutenção do código \parencite{sommerville2016}.
@@ -36,9 +42,9 @@ A interface web utiliza HTML, CSS e JavaScript. Os templates do Django permitem 
 
 \section{Banco de dados e integridade da informação}\label{sec:banco}
 
-Um banco de dados relacional organiza os dados em tabelas, cujos registros podem estar relacionados por chaves. Restrições de integridade permitem rejeitar estados incompatíveis com as regras definidas para os dados \parencite{silberschatz2019}.
+Um banco de dados relacional organiza os dados em tabelas, cujos registros podem estar relacionados por chaves. Restrições de integridade permitem rejeitar estados incompatíveis com as regras definidas para os dados \parencite{silberschatz2020}.
 
-O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. Suas transações permitem agrupar operações de maneira atômica, de modo que sejam confirmadas em conjunto ou desfeitas em caso de falha \parencite{postgresql17}. Quando duas transações tentam alterar dados relacionados, mecanismos de isolamento e bloqueio ajudam a coordenar os acessos concorrentes. As restrições de integridade complementam esse controle, impedindo que uma operação confirme um estado inválido no banco de dados \parencite{silberschatz2019}.
+O PostgreSQL é o sistema gerenciador de banco de dados empregado neste trabalho. Suas transações permitem agrupar operações de maneira atômica, de modo que sejam confirmadas em conjunto ou desfeitas em caso de falha \parencite{postgresql17}. Quando duas transações tentam alterar dados relacionados, mecanismos de isolamento e bloqueio ajudam a coordenar os acessos concorrentes. As restrições de integridade complementam esse controle, impedindo que uma operação confirme um estado inválido no banco de dados \parencite{silberschatz2020}. O PostgreSQL também oferece tipos de intervalo e restrições de exclusão, que permitem impedir a sobreposição de intervalos associados a um mesmo recurso, como ocorre no agendamento de equipamentos \parencite{postgresql17Ranges}.
 
 \section{Interação Humano-Computador e acessibilidade}\label{sec:ihc}
 

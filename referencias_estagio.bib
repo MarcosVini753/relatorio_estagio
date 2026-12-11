@@ -1,6 +1,6 @@
 % Referências bibliográficas utilizadas no relatório.
-% O sufixo ? no campo date indica ano incerto (estimado), conforme a sintaxe EDTF.
-% As datas de acesso (urldate) não substituem as datas das obras.
+% Datas de publicação/edição foram distinguidas das datas de acesso.
+% Documentação continuamente atualizada sem data explícita: a nota indica essa ausência.
 % O quantitativo interno de 2025 é identificado por nota explicativa na justificativa.
 
 @book{sommerville2016,
@@ -22,13 +22,13 @@
   isbn      = {9788535234183}
 }
 
-@book{silberschatz2019,
-  author    = {Silberschatz, Avi and Korth, Henry F. and Sudarshan, S.},
+@book{silberschatz2020,
+  author    = {Silberschatz, Abraham and Korth, Henry F. and Sudarshan, S.},
   title     = {Database System Concepts},
   edition   = {7},
   location  = {New York},
   publisher = {McGraw-Hill Education},
-  date      = {2019},
+  date      = {2020},
   isbn      = {9780078022159}
 }
 
@@ -40,9 +40,8 @@
   location    = {Brasília, DF},
   publisher   = {MP, SLTI},
   date        = {2014-04},
-  pagetotal   = {92},
-  url         = {https://www.gov.br/mds/pt-br/servicos/editais/arquivos/departamento-de-governo-eletronico-manual-de-acessibilidade.pdf},
-  urldate     = {2026-12-02}
+  url         = {https://emag.governoeletronico.gov.br/},
+  urldate     = {2026-12-10}
 }
 
 @online{wcag22_2024,
@@ -52,7 +51,7 @@
   date        = {2024-12-12},
   note        = {W3C Recommendation},
   url         = {https://www.w3.org/TR/2024/REC-WCAG22-20241212/},
-  urldate     = {2026-12-02}
+  urldate     = {2026-12-10}
 }
 
 @misc{ufacBiblioteca,
@@ -63,7 +62,7 @@
   publisher   = {UFAC},
   date        = {2019-03-27},
   url         = {https://www2.ufac.br/biblioteca/sobre},
-  urldate     = {2026-12-02}
+  urldate     = {2026-12-10}
 }
 
 @legislation{brasilLGPD2018,
@@ -76,63 +75,60 @@
   pages        = {59},
   note         = {Texto compilado},
   url          = {https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709compilado.htm},
-  urldate      = {2026-12-02}
+  urldate      = {2026-12-10}
 }
 
-% A versão 5.2 do Django foi lançada em 2025; as páginas individuais
-% não informam data própria. As estimativas usam o sufixo ? no campo date.
 @online{djangoDocs,
   author   = {{Django Software Foundation}},
   title    = {Django documentation},
   subtitle = {Version 5.2},
-  date     = {2025?},
+  note     = {Data de publicação não informada},
   url      = {https://docs.djangoproject.com/en/5.2/},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 
-% Páginas de documentação sem data explícita: ano estimado a partir da
-% versão ou da edição eletrônica consultada em 2026.
+% As páginas abaixo não informam data de publicação própria.
 @online{drfDocs,
   author   = {{Django REST Framework}},
   title    = {Django REST framework},
-  date     = {2026?},
+  note     = {Data de publicação não informada},
   url      = {https://www.django-rest-framework.org/},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 @online{htmxDocs,
   author   = {{HTMX}},
   title    = {Documentation},
   subtitle = {htmx 2.0},
-  date     = {2026?},
+  note     = {Data de publicação não informada},
   url      = {https://v2.htmx.org/docs/},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 @online{alpineDocs,
   author   = {{Alpine.js}},
   title    = {Start Here},
-  date     = {2026?},
+  note     = {Data de publicação não informada},
   url      = {https://alpinejs.dev/start-here},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 @online{tailwindDocs,
   author   = {{Tailwind CSS}},
   title    = {Styling with utility classes},
-  date     = {2026?},
+  note     = {Data de publicação não informada},
   url      = {https://tailwindcss.com/docs/styling-with-utility-classes},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 @online{postgresql17,
   author   = {{PostgreSQL Global Development Group}},
   title    = {Transactions},
   subtitle = {PostgreSQL 17 documentation},
-  date     = {2026?},
+  note     = {Data de publicação não informada},
   url      = {https://www.postgresql.org/docs/17/tutorial-transactions.html},
-  urldate  = {2026-12-02}
+  urldate  = {2026-12-10}
 }
 
 @online{ufacOrganograma2023,
@@ -143,7 +139,7 @@
   date        = {2023-02-09},
   note        = {Portal da Transparência. Data da última modificação},
   url         = {https://www.ufac.br/transparencia/sobre/institucional/CapturadeTela20230209as10.14.24.png/view},
-  urldate     = {2026-12-03}
+  urldate     = {2026-12-10}
 }
 
 @manual{iso29148_2018,
@@ -151,7 +147,7 @@
   title        = {ISO/IEC/IEEE 29148:2018: Systems and software engineering --- Life cycle processes --- Requirements engineering},
   date         = {2018},
   url          = {https://www.iso.org/standard/72089.html},
-  urldate      = {2026-12-04}
+  urldate      = {2026-12-10}
 }
 
 @manual{omgUml2017,
@@ -160,5 +156,34 @@
   version      = {2.5.1},
   date         = {2017-12},
   url          = {https://www.omg.org/spec/UML/2.5.1},
-  urldate      = {2026-12-04}
+  urldate      = {2026-12-10}
+}
+
+@book{chaconStraub2014,
+  author    = {Chacon, Scott and Straub, Ben},
+  title     = {Pro Git},
+  edition   = {2},
+  location  = {Berkeley, CA},
+  publisher = {Apress},
+  date      = {2014},
+  doi       = {10.1007/978-1-4842-0076-6},
+  url       = {https://git-scm.com/book/en/v2},
+  urldate   = {2026-12-10}
+}
+
+@online{fowlerCI2024,
+  author  = {Fowler, Martin},
+  title   = {Continuous Integration},
+  date    = {2024-01-18},
+  url     = {https://martinfowler.com/articles/continuousIntegration.html},
+  urldate = {2026-12-10}
+}
+
+@online{postgresql17Ranges,
+  author   = {{PostgreSQL Global Development Group}},
+  title    = {Range Types},
+  subtitle = {PostgreSQL 17 documentation},
+  note     = {Data de publicação não informada},
+  url      = {https://www.postgresql.org/docs/17/rangetypes.html},
+  urldate  = {2026-12-10}
 }
