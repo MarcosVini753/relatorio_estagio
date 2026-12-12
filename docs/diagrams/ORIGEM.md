@@ -4,7 +4,7 @@ As fontes de casos de uso e atividades vieram do [repositório do sistema no com
 
 - `docs/diagrams/casos-de-uso/usuario.puml` — blob `c7a254ebc45f0d62dd8adeaf110c2ccf42aa657f`
 - `docs/diagrams/casos-de-uso/monitor-da-sala.puml` — blob `b42ca1a40c91d3bb79c5d04fd177d3fcce9afea3`
-- `docs/diagrams/casos-de-uso/supervisor.puml` — blob `7a93cab237a52767880f1c25de673bf6cc0a6e49`
+- `docs/diagrams/casos-de-uso/supervisor.puml` — síntese para o relatório, baseada no blob `7a93cab237a52767880f1c25de673bf6cc0a6e49`.
 - `docs/diagrams/atividades/01-usuario-consultar-e-agendar.puml` — blob `82ea59131c73fafcd214312805dc39dd69558fd8`
 - `docs/diagrams/atividades/02-usuario-registrar-entrada.puml` — blob `acff30d246b4cc4039bd71947dd9968d3c3efd18`
 - `docs/diagrams/atividades/03-usuario-registrar-saida.puml` — blob `a01404038066d0c1fdf07797b002dee42c946f2c`
