@@ -301,20 +301,20 @@ Na execução de 9 de dezembro de 2026, o Django identificou 331 testes: 330 for
 
 O desenvolvimento resultou em uma aplicação web que reúne o registro de utilização dos computadores e a geração de relatórios em uma mesma base de dados. O sistema oferece áreas de acesso distintas para os usuários da sala e a equipe da biblioteca, de acordo com suas responsabilidades. As principais funcionalidades são apresentadas a seguir, e um guia resumido de utilização encontra-se no Apêndice~\ref{ap:guia}.
 
-% Versão do sistema consultada para a atualização dos resultados: feature/login-cpf-matricula, commit 37c35df0eb92c88041ffc81fbf4b56c3fe2384ab.
+% Capturas dos resultados: aplicação no commit 5f9d527, com base fictícia.
 % Confirmar a data de encerramento formal do estágio antes da versão definitiva.
 
 \subsection{Acesso ao sistema}
 
 A tela inicial permite que o usuário informe CPF ou matrícula e senha. Após a autenticação, a aplicação direciona a pessoa à área correspondente ao perfil da sua conta.
 
-A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada, correspondente ao requisito RF-01.
+A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada, correspondente ao requisito RF-01. O formulário foi centralizado em uma área compacta, identifica a Biblioteca Central da UFAC e oferece um controle para mostrar ou ocultar a senha.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
   \figcaption{Tela de acesso ao sistema}
   \label{fig:sistema-login}
-  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-login.png}
+  \includegraphics[width=0.72\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-login.png}
   \par\smallskip
   {\footnotesize Fonte: Elaborado pelo autor (2026).}
 \end{minipage}\par\medskip
@@ -323,7 +323,7 @@ A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada, corresponde
 
 Na área do Usuário da Sala, é possível consultar os computadores, verificar os horários disponíveis e reservar um equipamento para hoje ou amanhã. A utilização imediata ocorre no dia corrente. Durante o atendimento, o usuário pode consultar sua sessão, trocar de computador, informar um problema ou registrar a saída.
 
-A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade do dia (RF-02). Na Figura~\ref{fig:sistema-reserva}, o usuário selecionou um horário de início e pode escolher a duração antes de confirmar a reserva (RF-03). A Figura~\ref{fig:sistema-sessao} mostra a sessão em andamento, com o horário de entrada, a saída planejada e as ações disponíveis.
+A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade do dia (RF-02). Na Figura~\ref{fig:sistema-reserva}, o usuário selecionou um horário de início e pode escolher a duração antes de confirmar a reserva (RF-03). Ao selecionar um horário pelo teclado, o foco segue para o campo de duração. A tecla Esc fecha o diálogo e devolve o foco ao computador selecionado. A Figura~\ref{fig:sistema-sessao} mostra a sessão em andamento, com o horário de entrada, a saída planejada e as ações disponíveis.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
@@ -356,7 +356,7 @@ A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade d
 
 O Monitor dispõe de uma área para acompanhar sessões, estados dos computadores e ocorrências, além de consultar o histórico e realizar correções autorizadas. O Supervisor pode também cadastrar equipamentos, configurar turnos, calendário e políticas de reserva, e consultar os relatórios.
 
-A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em andamento. A Figura~\ref{fig:sistema-configuracoes} apresenta os parâmetros que o Supervisor pode consultar e configurar.
+A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em andamento, identificadas pelo código do computador e pelo número da sessão. A Figura~\ref{fig:sistema-configuracoes} apresenta os parâmetros que o Supervisor pode consultar e configurar.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
@@ -380,7 +380,7 @@ A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em 
 
 O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como os indicadores de utilização e as opções de exportação. O relatório mensal consolida os atendimentos por dia e turno, mantendo a organização do modelo reproduzido no Anexo~\ref{anexo:quantitativo}. A diferença está na origem dos valores: no processo anterior, a equipe contabilizava as fichas e transcrevia os totais; na aplicação, os quantitativos são calculados a partir das sessões registradas. As exportações são produzidas a partir dos mesmos dados exibidos na interface, sem exigir um novo lançamento manual.
 
-A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fictícios (RF-15 e RF-16). A tela reúne os filtros de período, os indicadores resumidos, a tabela por dia e turno e as opções de exportação. A verificação do relatório mensal incluiu um cenário com quatro atendimentos de três usuários distintos, uma troca de equipamento e uma sessão cancelada: o total de atendimentos permaneceu igual a quatro, sem contar a troca como uma nova visita. Os testes de exportação também verificaram a geração dos formatos CSV, XLSX e PDF.
+A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fictícios (RF-15 e RF-16). A tela reúne os filtros de período, os indicadores resumidos, a tabela por dia e turno e as opções de exportação. O total de minutos alocados aparece separadamente dos minutos de uso considerados na taxa de ocupação. A taxa divide somente o uso registrado dentro dos intervalos elegíveis pela capacidade desses mesmos intervalos. A verificação do relatório mensal incluiu um cenário com quatro atendimentos de três usuários distintos, uma troca de equipamento e uma sessão cancelada: o total de atendimentos permaneceu igual a quatro, sem contar a troca como uma nova visita. Os testes de exportação também verificaram a geração dos formatos CSV, XLSX e PDF.
 
 \par\medskip\noindent\begin{minipage}{\linewidth}
   \centering
