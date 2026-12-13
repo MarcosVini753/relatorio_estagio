@@ -1,0 +1,27 @@
+@startuml
+top to bottom direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+actor "Usuário" as user
+rectangle "Navegador" as browser
+rectangle "Aplicação Django (monólito modular)" {
+  component "Páginas e partials HTML\nDjango Templates, HTMX, Alpine.js, Tailwind CSS" as web
+  component "API REST\nDjango REST Framework" as api
+  component "Autenticação por sessão\ne autorização por perfil" as auth
+  component "Serviços de domínio" as services
+  component "Selectors, projeções\ne exportadores" as reports
+}
+database "PostgreSQL" as db
+user --> browser
+browser --> web
+browser --> api
+web --> auth
+api --> auth
+web --> services
+api --> services
+web --> reports
+api --> reports
+services --> db
+reports --> db
+auth --> db
+@enduml

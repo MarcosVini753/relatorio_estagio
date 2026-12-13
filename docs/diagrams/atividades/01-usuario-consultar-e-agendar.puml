@@ -1,0 +1,53 @@
+@startuml
+skinparam shadowing false
+skinparam defaultFontName SansSerif
+skinparam defaultFontSize 14
+skinparam padding 3
+skinparam activity {
+  RoundCorner 6
+}
+skinparam ConditionEndStyle diamond
+skinparam dpi 180
+
+|Usuário da Sala|
+start
+:Acessa a área de computadores e\nseleciona hoje ou amanhã;
+
+|Sistema|
+:Resolve exceção, horário\ntemporário ou regular;
+if (Sala fechada?) then (Sim)
+  :Exibe motivo, janelas vazias\ne avisos ativos;
+  stop
+else (Não)
+endif
+:Exibe origem, janelas\ne avisos ativos;
+:Carrega computadores e verifica\nestados, ocupações e reservas;
+:Exibe computadores e\nhorários disponíveis;
+
+|Usuário da Sala|
+if (Deseja apenas consultar?) then (Sim)
+  :Encerra consulta;
+  stop
+else (Não)
+endif
+:Seleciona computador, início alinhado\ne quantidade de intervalos consecutivos;
+
+|Sistema|
+:Valida a data selecionada;
+if (Data inválida?) then (Sim)
+  :Informa que a reserva é permitida\napenas para hoje ou amanhã;
+  stop
+else (Não)
+endif
+:Calcula fim (quantidade de\nintervalos × 15 minutos);
+:Valida toda a reserva na\nmesma janela operacional;
+:Verifica reservas e sessões planejadas\ndo computador e do usuário;
+if (Intervalo indisponível?) then (Sim)
+  :Informa indisponibilidade e\nretorna à consulta de horários;
+  stop
+else (Não)
+endif
+:Registra reserva e prazos\nde tolerância de três minutos;
+:Exibe confirmação;
+stop
+@enduml

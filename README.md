@@ -11,7 +11,8 @@ A organização dos capítulos segue o documento **ModelodeRelatoriodeEstagio_te
 - `capitulos/01-introducao.tex`: problema, objetivos, justificativa, metodologia e organização do estudo;
 - `capitulos/02-fundamentacao.tex`: embasamento teórico e referências do projeto acadêmico;
 - `capitulos/03-estagio.tex`: instituição, organização de trabalho, atividades e resultados técnicos;
-- `capitulos/04-consideracoes.tex`: estrutura provisória do capítulo de conclusão;
+- `capitulos/04-consideracoes.tex`: considerações finais e recomendações;
+- `capitulos/apendice-requisitos.tex` e `capitulos/apendice-guia.tex`: requisitos complementares e guia resumido de utilização;
 - `referencias_estagio.bib`: obras efetivamente citadas;
 - `abntex2-UFAC.sty` e `figuras/exefig.eps`: personalização visual original da UFAC.
 
@@ -55,15 +56,19 @@ A âncora automática de página do Hyperref é desativada somente durante a emi
 
 ## Diagramas PlantUML
 
-Os códigos-fonte editáveis ficam em `docs/diagrams/`, e as imagens utilizadas pelo LaTeX ficam em `figuras/`. Os arquivos têm o mesmo nome-base para facilitar a atualização: `metodologia.puml` → `metodologia.png` e `organograma.puml` → `organograma.png`.
-
-Para regenerar as imagens a partir da raiz do repositório, com Java, Graphviz e o arquivo `plantuml.jar` disponíveis:
+Com Java, Graphviz e PlantUML disponíveis, execute na raiz (Linux, WSL ou Git Bash):
 
 ```sh
-java -jar plantuml.jar -charset UTF-8 -tpng -o ../../figuras docs/diagrams
+# Casos de uso e atividades → figuras/diagramas/
+bash scripts/render-diagramas-uml.sh /caminho/plantuml.jar
+
+# Arquitetura e modelo de domínio → figuras/
+PLANTUML_JAR=/caminho/plantuml.jar bash scripts/render-diagrams.sh
 ```
 
-O caminho de saída relativo é calculado a partir do diretório dos arquivos `.puml`. Revise as imagens geradas antes de versioná-las. A compilação do relatório não exige PlantUML: utiliza os PNGs já versionados. Consulte a [documentação oficial da linha de comando](https://plantuml.com/command-line).
+Os três casos de uso e o fluxo de agendamento integram a seção de modelagem. Nove fluxos estão no apêndice. O fluxo 11 fica disponível como fonte histórica. Os comandos preservam as imagens do organograma e da metodologia.
+
+O LaTeX usa os PNGs gerados e exibe marcadores provisórios enquanto faltarem imagens. A [proveniência dos artefatos](docs/diagrams/ORIGEM.md) registra as fontes. Os documentos institucionais estão em `figuras/institucionais/` e o protótipo histórico está em `docs/prototipos/`.
 
 ## Fontes do conteúdo
 
@@ -74,15 +79,16 @@ O caminho de saída relativo é calculado a partir do diretório dos arquivos `.
 
 ## Pendências para conclusão
 
-1. Confirmar dados institucionais e eventual organograma oficial com a supervisão.
-2. Inserir capturas de tela reais, diagramas selecionados e fontes das ilustrações.
-3. Conferir evidências de testes e de validação com a biblioteca; não presumir implantação em produção.
-4. Completar o capítulo de considerações finais e recomendações, os apêndices e anexos provisórios.
-5. Preencher os placeholders de aprovação (data e banca), dedicatória, agradecimentos, epígrafe, resumo, abstract e palavras-chave em `pre-textuais.tex`.
-6. Revisar as listas automáticas de figuras, quadros e tabelas quando houver elementos com legendas nos capítulos.
+1. As capturas dos protótipos e da aplicação, incluindo o relatório mensal, já foram inseridas. Acrescentar exemplo visual de exportação e dos indicadores, se disponível.
+2. A [execução de integração contínua consultada](https://github.com/MarcosVini753/estagio/actions/runs/48250518276) foi aprovada: 330 testes do backend sem falhas, um cenário ignorado na suíte padrão e um teste de navegador aprovado separadamente. O relatório relaciona casos selecionados às asserções do código; os logs não fornecem resultados individuais. Avaliar eventual validação com a biblioteca.
+3. Confirmar o período formal do estágio, os dados de aprovação e preencher agradecimentos; decidir sobre dedicatória e epígrafe.
+4. Resumo e abstract foram revisados; revisar as conclusões após eventual validação institucional.
+5. Compilar o PDF e conferir paginação, legibilidade dos diagramas, listas automáticas, referências e normalização.
 
-**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. O commit que substituiu a seleção de perfil foi registrado em 29/09/2026 (`c13e167`). Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
+**Nota de escopo:** a versão analisada possui login local por CPF ou matrícula e senha, com autorização pelo perfil da conta. A integração institucional, o relatório semanal específico e a interface própria do Administrador não estão implementados. Confirmar a data de encerramento formal do estágio antes da entrega definitiva.
 
 ## Elementos antes do sumário
 
 O arquivo `pre-textuais.tex` preserva a ordem do modelo Word: termo de aprovação, dedicatória, agradecimentos, epígrafe, resumo, abstract, listas de figuras, quadros e tabelas, além da lista de siglas. Os campos entre colchetes são **placeholders**, não informações definitivas. As listas de ilustrações são geradas pelo LaTeX conforme figuras, quadros e tabelas forem incluídos. Para um quadro, use o ambiente `quadro` com `\\caption{...}`.
+
+A auditoria das referências e das evidências de testes está registrada em [`docs/revisao-referencias-testes.md`](docs/revisao-referencias-testes.md).

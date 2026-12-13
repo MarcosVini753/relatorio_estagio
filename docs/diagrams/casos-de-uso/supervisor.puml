@@ -1,0 +1,33 @@
+@startuml
+left to right direction
+skinparam actorStyle awesome
+skinparam defaultFontSize 18
+skinparam shadowing false
+skinparam monochrome true
+skinparam dpi 160
+
+actor "Supervisor da\nBiblioteca" as Supervisor
+
+rectangle "Sistema da Sala de Informática" {
+  usecase "Gerenciar computadores" as Inventario
+  usecase "Configurar calendário" as Calendario
+  usecase "Configurar turnos" as Turnos
+  usecase "Gerenciar exceções\nde funcionamento" as Excecoes
+  usecase "Gerenciar avisos" as Avisos
+  usecase "Consultar relatórios" as Relatorios
+  usecase "Analisar indicadores" as Indicadores
+}
+
+Supervisor -- Inventario
+Supervisor -- Calendario
+Supervisor -- Turnos
+Supervisor -- Excecoes
+Supervisor -- Avisos
+Supervisor -- Relatorios
+Supervisor -- Indicadores
+
+note bottom of Supervisor
+  Também pode executar as
+  operações do Monitor da Sala.
+end note
+@enduml

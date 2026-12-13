@@ -1,0 +1,39 @@
+name: Renderizar diagramas UML
+on:
+  push:
+    branches: [feat/exportar-diagramas-uml]
+    paths:
+      - 'docs/diagrams/casos-de-uso/**'
+      - 'docs/diagrams/atividades/**'
+      - 'scripts/render-diagramas-uml.sh'
+      - '.github/workflows/render-diagramas.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: render-uml-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  render:
+    if: github.ref == 'refs/heads/feat/exportar-diagramas-uml'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Instalar Java, Graphviz e PlantUML
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y default-jre-headless graphviz
+          curl --fail --show-error --location --retry 3 -o "$RUNNER_TEMP/plantuml.jar" https://repo.maven.apache.org/maven2/net/sourceforge/plantuml/plantuml/1.2025.10/plantuml-1.2025.10.jar
+      - name: Renderizar e conferir PNGs
+        run: |
+          bash scripts/render-diagramas-uml.sh "$RUNNER_TEMP/plantuml.jar"
+          test "$(find figuras/diagramas -type f -name '*.png' | wc -l)" -eq 14
+          file figuras/diagramas/*/*.png
+      - name: Versionar imagens na branch de revisão
+        run: |
+          git add figuras/diagramas/
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'docs: renderizar os 14 diagramas UML importados'
+          git push origin HEAD:refs/heads/feat/exportar-diagramas-uml

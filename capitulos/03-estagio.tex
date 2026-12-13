@@ -14,9 +14,9 @@ A Biblioteca Central integra os Órgãos Suplementares da UFAC, conforme o organ
 
 \par\noindent\begin{minipage}{\linewidth}
     \centering
-    \includegraphics[width=0.52\linewidth,height=0.28\textheight,keepaspectratio]{figuras/organograma.png}
-    \figcaption{Recorte estrutural da UFAC destacando a Biblioteca Central e o local do estágio}
+    \figcaption{Recorte estrutural da UFAC destacando a Biblioteca e o local do estágio}
     \label{fig:organograma-biblioteca}
+    \includegraphics[width=0.52\linewidth,height=0.28\textheight,keepaspectratio]{figuras/organograma.png}
     \par\smallskip
     {\footnotesize Fonte: Adaptado de \textcite{ufacOrganograma2023}.}
     \par\smallskip
@@ -27,16 +27,16 @@ A Sala de Informática foi destacada na figura por ser o ambiente contemplado pe
 
 \section{Atividades desenvolvidas}\label{sec:atividades}
 
-O trabalho iniciou-se com a identificação das necessidades do setor e prosseguiu com a especificação dos requisitos, a modelagem e a construção da aplicação. Durante a implementação, as interfaces e as regras de funcionamento foram revistas à medida que novas funcionalidades eram acrescentadas.
+A partir da rotina de atendimento da biblioteca, o trabalho avançou da identificação das necessidades do setor para a modelagem e a construção do sistema. As etapas a seguir descrevem as principais atividades e as decisões que orientaram o desenvolvimento.
 
 \subsection{Identificação do problema}
 
-Na etapa inicial, foram examinados dois documentos empregados no controle da Sala de Informática: a ficha preenchida pelos usuários e o documento de acompanhamento quantitativo. A ficha reúne informações como matrícula, curso, número do computador e horários de entrada e saída. O documento de quantitativos reúne os atendimentos por dia e turno, permitindo acompanhar os totais do período.
+As primeiras atividades do estágio, iniciadas em maio de 2026, envolveram uma conversa com a supervisão para conhecer a rotina de atendimento da Sala de Informática. Em seguida, a análise concentrou-se em dois documentos utilizados pela biblioteca: a ficha preenchida pelos usuários e o relatório de quantitativos de atendimento. A ficha reúne informações como matrícula, curso, número do computador e horários de entrada e saída. O documento de quantitativos reúne os atendimentos por dia e turno, permitindo acompanhar os totais do período.
 
-A análise desses documentos ajudou a definir quais informações o sistema precisaria registrar e quais relatórios deveriam ser disponibilizados. Além do registro dos atendimentos e da geração dos relatórios, foram definidos recursos de reserva, acompanhamento das sessões e controle dos equipamentos.
+A comparação entre a ficha e o relatório mostrou que o registro de cada atendimento precisava servir de base para as totalizações por dia e turno. Além de informatizar essas tarefas, a proposta passou a contemplar a consulta de disponibilidade, as reservas e o acompanhamento das condições de uso dos equipamentos.
 
 % Fontes no repositório do sistema: docs/ficha_uso.png e docs/relatorio_uso.png.
-\evidenciapendente{ficha de controle de usuários em branco e exemplo do quantitativo de atendimento}
+Os modelos utilizados pelo setor estão reproduzidos nos Anexos~\ref{anexo:ficha-uso} e~\ref{anexo:quantitativo}.
 
 \subsection{Levantamento e especificação de requisitos}
 
@@ -44,84 +44,378 @@ Com base nas necessidades identificadas, foram definidos os fluxos de utilizaç�
 
 A especificação considerou também a integridade dos registros, o controle de acesso e a apresentação das informações em diferentes tamanhos de tela. As regras de horários e a impossibilidade de registrar usos conflitantes orientaram a modelagem e os testes posteriores.
 
-\evidenciapendente{quadros de requisitos funcionais (RF) e não funcionais (RNF), reconciliados com os documentos de produto e regras de negócio da versão analisada}
+Os Quadros~\ref{qua:requisitos-funcionais} e~\ref{qua:requisitos-nao-funcionais} sintetizam os requisitos identificados na versão desenvolvida do sistema. O Supervisor também possui as permissões operacionais do Monitor. A identificação dos requisitos foi organizada para este relatório, agrupando funcionalidades relacionadas. O Apêndice~\ref{ap:requisitos} complementa esses quadros com regras operacionais e critérios de aceitação.
+
+% Base da síntese: MarcosVini753/estagio, feature/login-cpf-matricula,
+% commit 6c8af4a34445ee45cec869c922d35b105c0bc2c9.
+% RF: docs/product/01-escopo-mvp.md, 02-atores-e-permissoes.md,
+% 03-regras-de-negocio.md, 04-casos-de-uso-e-fluxos.md,
+% docs/architecture/06-relatorios.md e rotas das APIs dos módulos.
+% RNF: docs/architecture/05-autenticacao-e-autorizacao.md,
+% 06-relatorios.md, 07-auditoria-e-testes.md, 08-estado-implementacao.md.
+% Os identificadores RF/RNF são próprios da síntese deste relatório.
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Requisitos funcionais do sistema}
+  \label{qua:requisitos-funcionais}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{|p{0.12\linewidth}|p{0.80\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Descrição} \\ \hline
+    RF-01 & Autenticar os usuários por CPF ou matrícula e senha e permitir o encerramento da sessão de acesso. \\ \hline
+    RF-02 & Consultar o funcionamento da sala, os avisos operacionais e a disponibilidade dos computadores e horários para o dia atual ou seguinte. \\ \hline
+    RF-03 & Criar, consultar e cancelar reservas próprias para horários futuros de hoje ou amanhã, respeitando as regras de funcionamento. \\ \hline
+    RF-04 & Registrar a entrada para uso imediato ou vinculado a uma reserva válida. \\ \hline
+    RF-05 & Consultar a sessão de uso atual e permitir a troca de computador, preservando o histórico de alocações. \\ \hline
+    RF-06 & Registrar a saída do usuário e encerrar automaticamente sessões com prazo expirado. \\ \hline
+    RF-07 & Permitir que o usuário registre problemas nos computadores e consulte suas ocorrências. \\ \hline
+    RF-08 & Permitir ao Monitor acompanhar sessões ativas, consultar o histórico de uso e os estados dos computadores. \\ \hline
+    RF-09 & Permitir ao Monitor alterar o estado operacional dos computadores, tratando as sessões e reservas afetadas. \\ \hline
+    RF-10 & Permitir ao Monitor registrar, consultar e acompanhar ocorrências até sua resolução. \\ \hline
+    RF-11 & Permitir ao Monitor corrigir registros de uso e registrar a saída administrativa de usuários, mediante justificativa. \\ \hline
+    RF-12 & Permitir ao Supervisor cadastrar e editar os computadores do inventário. \\ \hline
+    RF-13 & Permitir ao Supervisor configurar turnos, horários regulares e temporários e exceções do calendário operacional, com prévia de impacto sobre reservas. \\ \hline
+    RF-14 & Permitir ao Supervisor publicar e desativar avisos e configurar políticas de reserva e parâmetros de relatórios. \\ \hline
+    RF-15 & Gerar relatórios diário, mensal e anual de atendimento para consulta pelo Supervisor. \\ \hline
+    RF-16 & Disponibilizar ao Supervisor indicadores de utilização, incluindo horários de maior uso e taxa de ocupação, e exportar relatórios e indicadores em CSV, XLSX e PDF. \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Requisitos não funcionais do sistema}
+  \label{qua:requisitos-nao-funcionais}
+  \small
+  \setlength{\tabcolsep}{5pt}
+  \renewcommand{\arraystretch}{1.16}
+  \begin{tabular}{|p{0.12\linewidth}|p{0.20\linewidth}|p{0.59\linewidth}|}
+    \hline
+    \textbf{ID} & \textbf{Categoria} & \textbf{Descrição} \\ \hline
+    RNF-01 & Segurança & Restringir o acesso às operações conforme o perfil persistido da conta, com autenticação por sessão e proteção CSRF nas requisições de alteração. \\ \hline
+    RNF-02 & Privacidade & Armazenar senhas como hashes e utilizar referências internas independentes dos identificadores de login nos registros operacionais, sem expor identificadores individuais nas exportações. \\ \hline
+    RNF-03 & Integridade & Impedir reservas conflitantes e múltiplas sessões ou alocações ativas incompatíveis, utilizando validações, restrições de banco de dados e transações. \\ \hline
+    RNF-04 & Rastreabilidade & Preservar o histórico de utilização e registrar as ações administrativas sensíveis, com perfil responsável, horário e justificativa quando aplicável. \\ \hline
+    RNF-05 & Usabilidade & Disponibilizar interfaces responsivas, adequadas à navegação em computadores e dispositivos móveis. \\ \hline
+    RNF-06 & Acessibilidade & Favorecer a navegação por teclado, o foco visível, mensagens acessíveis e a preferência por movimento reduzido. \\ \hline
+    RNF-07 & Desempenho & Paginar listagens extensas e utilizar consultas em lote na geração de relatórios, evitando consultas repetidas por dia do período. \\ \hline
+    RNF-08 & Manutenibilidade & Organizar a aplicação em módulos e serviços com responsabilidades definidas, mantendo documentação técnica, versionamento e testes automatizados. \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+
+\FloatBarrier
 
 \subsection{Modelagem do sistema}
 
-Foram elaborados diagramas de casos de uso e de atividades para representar os três perfis e os principais fluxos da aplicação. Os diagramas auxiliaram na definição das ações disponíveis em cada área e das condições necessárias para realizar uma operação.
+A modelagem começou pelos diagramas de casos de uso e de atividades, que permitiram delimitar as responsabilidades dos três perfis e representar os principais fluxos de utilização dos computadores.
 
-Uma das decisões de modelagem foi separar a sessão de uso da alocação do computador. Assim, uma troca de equipamento pode ser registrada sem criar outro atendimento para a mesma visita. Também foram representadas as reservas, as ocorrências, os turnos e o calendário de funcionamento.
+Durante a modelagem, considerou-se que o usuário poderia precisar trocar de computador sem encerrar seu atendimento. Por isso, a sessão de uso foi separada das alocações de equipamentos: cada alocação registra o intervalo de utilização de um computador e uma sessão pode reunir várias alocações. Essa organização preserva o histórico das trocas sem contabilizá-las como novos atendimentos. O modelo também contempla as reservas, ocorrências, turnos e o calendário de funcionamento.
 
 % Fontes: docs/diagrams/casos-de-uso/{usuario,monitor-da-sala,supervisor}.puml
 % e docs/diagrams/atividades/01-usuario-consultar-e-agendar.puml.
-\evidenciapendente{diagramas de casos de uso e de atividades de consulta e agendamento}
+Os diagramas de casos de uso sintetizam as operações dos três perfis. A Figura~\ref{fig:uml-usuario} destaca as ações que o próprio usuário realiza para consultar a disponibilidade, reservar e registrar a utilização. A Figura~\ref{fig:uml-monitor-da-sala} apresenta as tarefas de acompanhamento e intervenção operacional, enquanto a Figura~\ref{fig:uml-supervisor} reúne as responsabilidades de configuração e gestão. O fluxo da Figura~\ref{fig:uml-01-usuario-consultar-e-agendar} detalha a consulta e a seleção de horários, considerando as condições de disponibilidade. Os diagramas complementares da versão analisada são apresentados no Apêndice~\ref{ap:diagramas-complementares}.
+
+\IfFileExists{figuras/diagramas/casos-de-uso/usuario.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \figcaption{Diagrama de casos de uso do Usuário da Sala}
+    \label{fig:uml-usuario}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/usuario.png}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Usuário da Sala (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/casos-de-uso/monitor-da-sala.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \figcaption{Diagrama de casos de uso do Monitor da Sala}
+    \label{fig:uml-monitor-da-sala}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/monitor-da-sala.png}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Monitor da Sala (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/casos-de-uso/supervisor.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \figcaption{Diagrama de casos de uso do Supervisor da Biblioteca}
+    \label{fig:uml-supervisor}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/casos-de-uso/supervisor.png}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de casos de uso do Supervisor da Biblioteca (gerar imagem PlantUML)}}
+
+\IfFileExists{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}{%
+  \par\noindent\begin{minipage}{\linewidth}
+    \centering
+    \figcaption{Diagrama de atividades da consulta de disponibilidade e agendamento}
+    \label{fig:uml-01-usuario-consultar-e-agendar}
+    \includegraphics[width=\linewidth,height=0.90\textheight,keepaspectratio]{figuras/diagramas/atividades/01-usuario-consultar-e-agendar.png}
+    \par\smallskip
+    {\footnotesize Fonte: Elaborado pelo autor (2026).}
+  \end{minipage}\par
+}{\evidenciapendente{Diagrama de atividades da consulta de disponibilidade e agendamento (gerar imagem PlantUML)}}
+
 
 % Fonte: docs/architecture/02-modelo-de-dominio.md e modelos implementados.
-\evidenciapendente{modelo de domínio ou diagrama de classes simplificado}
+\IfFileExists{figuras/modelo-dominio.png}{
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Modelo conceitual simplificado do domínio}
+  \label{fig:modelo-dominio}
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/modelo-dominio.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+}{\evidenciapendente{renderizar modelo conceitual simplificado do domínio}}
+
+O modelo conceitual da Figura~\ref{fig:modelo-dominio} reúne as entidades que sustentam os registros operacionais. A distinção entre reserva, sessão e alocação é particularmente importante: uma reserva representa um compromisso futuro, enquanto a sessão registra a visita e as alocações identificam os equipamentos efetivamente utilizados.
 
 \subsection{Prototipação}
 
-Antes de concluir as interfaces, foram desenvolvidos protótipos para representar a consulta de disponibilidade, a seleção de horários e as áreas de acompanhamento da equipe. Esses artefatos serviram de referência para organizar a navegação e as ações dos usuários. As interfaces foram posteriormente adaptadas às regras implementadas no backend.
+Os primeiros protótipos foram construídos em HTML, CSS e JavaScript para explorar a consulta de computadores, a seleção de horários e a navegação entre as áreas de acompanhamento da equipe. A proposta de interface privilegiou o uso em dispositivos móveis. O protótipo serviu de referência visual para a aplicação definitiva, na qual a disponibilidade, as reservas e os estados das sessões passaram a ser obtidos dos serviços do backend, em vez de dados simulados.
 
-% Fonte: docs/product/06-prototipo.md.
-\evidenciapendente{capturas dos protótipos de consulta e reserva e da área de acompanhamento}
+% Capturas do protótipo navegável em prototipos/index.html no repositório do sistema.
+A Figura~\ref{fig:prototipo-consulta-computadores} apresenta a tela de consulta na versão para computador. As abas permitem alternar entre hoje e amanhã, e as etiquetas identificam a situação de cada equipamento.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Protótipo da tela de consulta de computadores}
+  \label{fig:prototipo-consulta-computadores}
+  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figuras/evidencias/prototipo-consulta-interface.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+Na Figura~\ref{fig:prototipo-reserva}, a tela de agendamento apresenta os horários disponíveis e permite selecionar a duração em blocos consecutivos de 15 minutos. No protótipo, esse fluxo foi demonstrado para o dia seguinte.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Protótipo da seleção de horário e duração da reserva}
+  \label{fig:prototipo-reserva}
+  \includegraphics[width=0.72\linewidth,height=0.78\textheight,keepaspectratio]{figuras/evidencias/prototipo-reserva.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+A Figura~\ref{fig:prototipo-acompanhamento} apresenta a tela de indicadores do Supervisor. Os totais de uso, a ocupação e as ocorrências foram simulados para avaliar como essas informações poderiam ser organizadas na interface.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Protótipo da tela de acompanhamento do Supervisor}
+  \label{fig:prototipo-acompanhamento}
+  \includegraphics[width=\linewidth,height=0.75\textheight,keepaspectratio]{figuras/evidencias/prototipo-acompanhamento.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
 
 \subsection{Arquitetura e implementação do sistema}
 
-A implementação começou com a preparação do ambiente de desenvolvimento, a definição dos modelos de dados e a organização da aplicação em módulos Django. O PostgreSQL foi utilizado para armazenar os registros. A estrutura do backend permitiu reunir as regras de negócio em serviços compartilhados pelas páginas web e pelas APIs.
+Com os requisitos e modelos definidos, iniciou-se a implementação pelo backend. A aplicação foi organizada como um monólito modular em Django, com PostgreSQL para persistência dos dados. Essa estrutura permite concentrar as regras de negócio em serviços utilizados tanto pelas páginas web quanto pelas APIs, evitando que as mesmas validações precisem ser mantidas separadamente em cada interface. A Figura~\ref{fig:arquitetura} apresenta essa organização.
 
 % Fonte: docs/architecture/00-visao-geral.md.
-\evidenciapendente{diagrama de arquitetura da aplicação}
+\IfFileExists{figuras/arquitetura.png}{
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Arquitetura da aplicação}
+  \label{fig:arquitetura}
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/arquitetura.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+}{\evidenciapendente{renderizar arquitetura da aplicação}}
 
-As primeiras operações desenvolvidas compreenderam a disponibilidade dos computadores, as reservas e o registro de entrada e saída. Em seguida, foram incorporadas as trocas de equipamento, o registro de problemas e a alteração de estados operacionais. Um computador em manutenção ou inativo deixa de ser oferecido para uso, e as reservas e sessões afetadas são tratadas pelo sistema.
+As primeiras operações desenvolvidas compreenderam a disponibilidade dos computadores, as reservas e o registro de entrada e saída. Na criação de uma reserva, o sistema precisa verificar não apenas se o equipamento está disponível no início, mas se permanece disponível durante todo o intervalo solicitado. Como usuários diferentes podem tentar reservar o mesmo computador simultaneamente, o serviço utiliza bloqueios transacionais e o PostgreSQL impede a sobreposição de reservas confirmadas por equipamento ou usuário. Assim, a integridade não depende exclusivamente de uma consulta anterior de disponibilidade.
 
-O calendário operacional e os turnos foram implementados separadamente, pois os horários de abertura da sala nem sempre correspondem aos períodos utilizados para classificação dos atendimentos. Essa distinção permite que os relatórios mantenham a referência aos turnos em vigor quando os registros foram efetuados.
+A troca de computador encerra a alocação atual e cria outra na mesma transação, sem modificar a identidade da sessão. Também foram incorporados o registro de problemas e a alteração de estados operacionais. Quando um computador passa à condição de manutenção ou inatividade, o sistema busca alternativas para as reservas e sessões afetadas; na ausência de um equipamento compatível, realiza o cancelamento ou encerramento correspondente. As correções administrativas de registros exigem justificativa e geram eventos de auditoria, permitindo consultar a operação, o perfil responsável e os valores anteriores e posteriores.
+
+Outra decisão foi separar o calendário operacional dos turnos utilizados nos relatórios. O calendário determina quando a sala está aberta e admite horários especiais e fechamentos; os turnos classificam os atendimentos pelo horário de entrada. Quando um turno é substituído, a versão anterior permanece vinculada às sessões já registradas. Isso evita que alterações de horários modifiquem retroativamente a classificação dos atendimentos e permite agrupar versões do mesmo turno nos relatórios.
 
 Com as operações do backend definidas, foram construídas as interfaces com Django Templates, HTMX, Alpine.js e Tailwind CSS. A navegação foi organizada conforme as tarefas de cada perfil, com ajustes para utilização em computadores e dispositivos móveis.
 
-A evolução do sistema incluiu a autenticação local por CPF ou matrícula e senha, utilizando sessões do Django. O commit dessa mudança foi registrado em 29 de setembro de 2026, após a última data das fichas de frequência consultadas. O perfil vinculado à conta determina as áreas e operações autorizadas. O login é local à aplicação e não está integrado aos serviços de identidade da UFAC.
+O controle de acesso utiliza a autenticação por CPF ou matrícula e senha, com gerenciamento de sessões pelo Django. As permissões são determinadas pelo perfil associado à conta, impedindo que o usuário escolha um nível de acesso diferente daquele que lhe foi atribuído. A autenticação é realizada pela própria aplicação, sem integração com os serviços de identidade da UFAC.
 
-A construção dos relatórios partiu dos quantitativos empregados pela biblioteca. A aplicação passou a gerar visões diária, mensal e anual a partir dos registros de uso, além de indicadores e exportações em CSV, XLSX e PDF. O relatório mensal preserva a organização por dias e turnos, aproximando-se do documento utilizado no setor.
+A construção dos relatórios partiu da organização dos quantitativos empregados pela biblioteca. Em vez de armazenar totais digitados separadamente, o sistema calcula as visões diária, mensal e anual a partir dos registros de uso. As páginas, APIs e exportações em CSV, XLSX e PDF utilizam a mesma camada de geração, de forma que uma correção de registro seja refletida nas diferentes saídas. O relatório mensal preserva a matriz de dias e turnos utilizada no setor.
+
+Os indicadores complementam os quantitativos de atendimento. A taxa de ocupação relaciona o tempo efetivamente alocado à capacidade disponível dos computadores durante o funcionamento da sala, excluindo períodos de manutenção e inatividade. Já os horários de maior utilização são calculados com base nas alocações registradas, representando o movimento observado.
 
 \subsection{Testes e documentação}
 
-Ao longo do desenvolvimento, foram preparados testes de regras de negócio, APIs, banco de dados e interfaces. Entre os cenários considerados estão conflitos de reservas, entrada e saída dos usuários, troca de computadores, permissões e consistência dos relatórios. Também foram criados testes de ponta a ponta com dados fictícios para verificar fluxos da aplicação web.
+Os testes acompanharam a evolução do sistema em diferentes níveis. Os cenários de regras de negócio e de integração abrangem conflitos de reservas, entrada e saída, troca de computadores, permissões e consistência dos relatórios. Os testes de ponta a ponta utilizam Playwright, a aplicação Django e um banco PostgreSQL de teste, com dados fictícios, para verificar a navegação e as operações pela interface.
+
+O Quadro~\ref{qua:casos-teste} apresenta cenários de teste selecionados, os resultados esperados e os resultados sustentados pela execução automatizada e pelas verificações presentes no código dos testes. A integração contínua, configurada no GitHub Actions, automatiza a execução dos testes, as verificações de qualidade do código e a construção da imagem do backend. O Quadro~\ref{qua:ci} sintetiza os resultados dessas verificações.
 
 O código e a documentação foram mantidos em repositório Git. Os documentos de requisitos, arquitetura e decisões técnicas foram atualizados juntamente com as funcionalidades, de modo a facilitar a manutenção do sistema.
 
-\evidenciapendente{quadro de casos de teste e resultados efetivos, com data, versão e evidências da execução; revisar as falhas da integração contínua antes de consolidar os resultados}
+\begin{quadro}[htbp]
+  \centering
+  \caption{Cenários de teste selecionados e resultados}
+  \label{qua:casos-teste}
+  \small
+  \begin{tabular}{|p{0.25\linewidth}|p{0.32\linewidth}|p{0.33\linewidth}|}
+    \hline
+    \textbf{Cenário} & \textbf{Resultado esperado} & \textbf{Resultado verificado} \\ \hline
+    Reservas simultâneas (RF-03, RNF-03) & Impedir a confirmação de reservas conflitantes. & Uma reserva confirmada e uma solicitação rejeitada por conflito. \\ \hline
+    Troca de computador (RF-05) & Preservar a sessão e registrar a nova alocação. & Duas alocações na mesma sessão, com o prazo original mantido. \\ \hline
+    Encerramento de sessão (RF-06) & Encerrar a sessão e a alocação, sem duplicidade. & Sessão encerrada e nova tentativa rejeitada (HTTP 409). \\ \hline
+    Controle de acesso (RF-01, RNF-01) & Identificar o perfil da conta e restringir acessos indevidos. & Login por CPF ou matrícula com perfil esperado; acesso do Monitor aos relatórios negado (HTTP 403). \\ \hline
+    Relatório mensal (RF-15) & Contabilizar os atendimentos por dia e turno sem duplicar trocas. & Quatro atendimentos e três usuários distintos no cenário fictício; uma troca contada como uma visita. \\ \hline
+    Exportação (RF-16) & Gerar arquivos nos formatos previstos. & Respostas CSV e estruturas XLSX e PDF verificadas pelos testes de exportação. \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026), com base nas asserções dos testes e na execução da CI de 9 de dezembro de 2026. Os logs disponíveis registram o resultado agregado da suíte.}
+\end{quadro}
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Resultados das etapas selecionadas da integração contínua}
+  \label{qua:ci}
+  \small
+  \begin{tabular}{|p{0.62\linewidth}|p{0.30\linewidth}|}
+    \hline
+    \textbf{Etapa} & \textbf{Resultado} \\ \hline
+    Verificações Django e migrações & Aprovadas \\ \hline
+    Testes automatizados do backend & 330 aprovados; 1 ignorado \\ \hline
+    Validação OpenAPI e Ruff & Aprovadas \\ \hline
+    Verificação de formatação & Aprovada \\ \hline
+    Teste de navegação automatizado & 1 aprovado \\ \hline
+    Construção da imagem do backend & Aprovada \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026), com base nos resultados da integração contínua.\par Registro da execução: \url{https://github.com/MarcosVini753/estagio/actions/runs/48250518276}.}
+\end{quadro}
+\FloatBarrier
+
+Na execução de 9 de dezembro de 2026, o Django identificou 331 testes: 330 foram concluídos sem falhas e um foi ignorado na suíte padrão. O cenário de navegação com Playwright, configurado para execução separada, foi aprovado no respectivo job. As três etapas da integração contínua foram concluídas com sucesso no commit 37c35df da aplicação. Os resultados do Quadro~\ref{qua:casos-teste} são reconstruídos a partir das asserções dos casos selecionados no mesmo commit e da aprovação agregada da suíte, pois o log não identifica individualmente cada teste. A verificação automatizada não substitui a avaliação em condições reais de uso.
 
 \section{Resultados obtidos}\label{sec:resultados}
 
-O resultado do trabalho foi uma aplicação web que reúne o registro de utilização da Sala de Informática e a geração dos relatórios em uma mesma base de dados. A versão apresentada inclui a atualização de autenticação registrada em 29 de setembro de 2026.
+O desenvolvimento resultou em uma aplicação web que reúne o registro de utilização dos computadores e a geração de relatórios em uma mesma base de dados. O sistema oferece áreas de acesso distintas para os usuários da sala e a equipe da biblioteca, de acordo com suas responsabilidades. As principais funcionalidades são apresentadas a seguir, e um guia resumido de utilização encontra-se no Apêndice~\ref{ap:guia}.
 
-% Versão do sistema consultada: feature/login-cpf-matricula, commit 8d0854a.
+% Capturas dos resultados: aplicação no commit 5f9d527, com base fictícia.
 % Confirmar a data de encerramento formal do estágio antes da versão definitiva.
 
 \subsection{Acesso ao sistema}
 
 A tela inicial permite que o usuário informe CPF ou matrícula e senha. Após a autenticação, a aplicação direciona a pessoa à área correspondente ao perfil da sua conta.
 
-\evidenciapendente{captura da tela de login com dados fictícios}
+A Figura~\ref{fig:sistema-login} apresenta o formulário de entrada, correspondente ao requisito RF-01. O formulário foi centralizado em uma área compacta, identifica a Biblioteca Central da UFAC e oferece um controle para mostrar ou ocultar a senha.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Tela de acesso ao sistema}
+  \label{fig:sistema-login}
+  \includegraphics[width=0.72\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-login.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
 
 \subsection{Usuário da Sala}
 
 Na área do Usuário da Sala, é possível consultar os computadores, verificar os horários disponíveis e reservar um equipamento para hoje ou amanhã. A utilização imediata ocorre no dia corrente. Durante o atendimento, o usuário pode consultar sua sessão, trocar de computador, informar um problema ou registrar a saída.
 
-\evidenciapendente{capturas da consulta de computadores, seleção de horários e sessão ativa}
+A Figura~\ref{fig:sistema-consulta} mostra os computadores e a disponibilidade do dia (RF-02). Na Figura~\ref{fig:sistema-reserva}, o usuário selecionou um horário de início e pode escolher a duração antes de confirmar a reserva (RF-03). Ao selecionar um horário pelo teclado, o foco segue para o campo de duração. A tecla Esc fecha o diálogo e devolve o foco ao computador selecionado. A Figura~\ref{fig:sistema-sessao} mostra a sessão em andamento, com o horário de entrada, a saída planejada e as ações disponíveis.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Consulta de disponibilidade dos computadores}
+  \label{fig:sistema-consulta}
+  \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-consulta.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Seleção de horário e duração de uma reserva}
+  \label{fig:sistema-reserva}
+  \includegraphics[width=0.59\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-reserva.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Sessão de uso em andamento}
+  \label{fig:sistema-sessao}
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-sessao.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
 
 \subsection{Monitor da Sala e Supervisor da Biblioteca}
 
 O Monitor dispõe de uma área para acompanhar sessões, estados dos computadores e ocorrências, além de consultar o histórico e realizar correções autorizadas. O Supervisor pode também cadastrar equipamentos, configurar turnos, calendário e políticas de reserva, e consultar os relatórios.
 
-\evidenciapendente{capturas do painel do Monitor e das configurações do Supervisor}
+A Figura~\ref{fig:sistema-monitor} mostra o resumo operacional e as sessões em andamento, identificadas pelo código do computador e pelo número da sessão. A Figura~\ref{fig:sistema-configuracoes} apresenta os parâmetros que o Supervisor pode consultar e configurar.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Painel operacional do Monitor da Sala}
+  \label{fig:sistema-monitor}
+  \includegraphics[width=\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-monitor.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Parâmetros de funcionamento na área do Supervisor}
+  \label{fig:sistema-configuracoes}
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-configuracoes.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
 
 \subsection{Relatórios de atendimento}
 
-O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como os indicadores de utilização e as opções de exportação. O relatório mensal consolida os atendimentos por dia e turno, dispensando, na aplicação, o preenchimento manual dos totais. As exportações são produzidas a partir dos mesmos dados exibidos na interface.
+O Supervisor pode consultar os quantitativos diário, mensal e anual, bem como os indicadores de utilização e as opções de exportação. O relatório mensal consolida os atendimentos por dia e turno, mantendo a organização do modelo reproduzido no Anexo~\ref{anexo:quantitativo}. A diferença está na origem dos valores: no processo anterior, a equipe contabilizava as fichas e transcrevia os totais; na aplicação, os quantitativos são calculados a partir das sessões registradas. As exportações são produzidas a partir dos mesmos dados exibidos na interface, sem exigir um novo lançamento manual.
 
-\evidenciapendente{captura do relatório mensal e exemplo de exportação, com dados fictícios, comparados ao modelo de quantitativo da biblioteca}
+A Figura~\ref{fig:sistema-relatorio-mensal} apresenta um exemplo com dados fictícios (RF-15 e RF-16). A tela reúne os filtros de período, os indicadores resumidos, a tabela por dia e turno e as opções de exportação. O total de minutos alocados aparece separadamente dos minutos de uso considerados na taxa de ocupação. A taxa divide somente o uso registrado dentro dos intervalos elegíveis pela capacidade desses mesmos intervalos. A verificação do relatório mensal incluiu um cenário com quatro atendimentos de três usuários distintos, uma troca de equipamento e uma sessão cancelada: o total de atendimentos permaneceu igual a quatro, sem contar a troca como uma nova visita. Os testes de exportação também verificaram a geração dos formatos CSV, XLSX e PDF.
+
+\par\medskip\noindent\begin{minipage}{\linewidth}
+  \centering
+  \figcaption{Relatório mensal de atendimento com dados fictícios}
+  \label{fig:sistema-relatorio-mensal}
+  \includegraphics[width=0.95\linewidth,height=0.70\textheight,keepaspectratio]{figuras/evidencias/sistema-relatorio-mensal.png}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{minipage}\par\medskip
+
+\subsection{Atendimento aos objetivos}
+
+O Quadro~\ref{qua:objetivos-resultados} relaciona os objetivos específicos apresentados na Seção~\ref{sec:objetivos} às atividades e aos resultados do desenvolvimento. A comparação considera a versão demonstrada do sistema e as evidências disponíveis, não a sua adoção definitiva pela biblioteca.
+
+\begin{quadro}[htbp]
+  \centering
+  \caption{Relação entre os objetivos específicos e os resultados alcançados}
+  \label{qua:objetivos-resultados}
+  \small
+  \begin{tabular}{|p{0.39\linewidth}|p{0.53\linewidth}|}
+    \hline
+    \textbf{Objetivo específico} & \textbf{Resultado e evidência} \\ \hline
+    Analisar o atendimento e levantar requisitos. & Análise dos documentos do setor e especificação de requisitos (Quadros~\ref{qua:requisitos-funcionais} e~\ref{qua:requisitos-nao-funcionais}). \\ \hline
+    Modelar processos, dados e interfaces. & Diagramas UML, modelo de domínio e protótipos apresentados na seção de atividades. \\ \hline
+    Implementar autenticação, reservas e registros de utilização. & Áreas de acesso, consulta, reserva e sessão de uso (Figuras~\ref{fig:sistema-login} a~\ref{fig:sistema-sessao}). \\ \hline
+    Desenvolver acompanhamento, relatórios e indicadores. & Painel operacional, configurações e relatório mensal (Figuras~\ref{fig:sistema-monitor} a~\ref{fig:sistema-relatorio-mensal}). \\ \hline
+    Realizar testes e documentar o sistema. & Testes automatizados, integração contínua e documentos complementares (Quadros~\ref{qua:casos-teste} e~\ref{qua:ci}). \\ \hline
+  \end{tabular}
+  \par\smallskip
+  {\footnotesize Fonte: Elaborado pelo autor (2026).}
+\end{quadro}
+\FloatBarrier
+
+Em relação ao problema inicial, a contribuição central está na substituição, dentro da aplicação, das etapas de contagem e transcrição manual por consultas aos registros digitais. A organização por dia e turno foi preservada, o que permite comparar os quantitativos produzidos com o modelo utilizado pela biblioteca. A geração automática é demonstrada na versão desenvolvida; a redução do tempo de trabalho e a adequação dos relatórios à rotina real ainda dependem de avaliação no setor.
 
 \subsection{Limites da versão desenvolvida}
 
-A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão analisada. A execução de integração contínua de 1º de dezembro de 2026 apresentou falhas nos testes do backend e de ponta a ponta.\footnote{Registro da execução: \url{https://github.com/MarcosVini753/estagio/actions/runs/46727000044}.} Os resultados dos testes precisam ser consolidados antes da entrega definitiva. Não há, nos registros examinados, comprovação de adoção permanente pela biblioteca nem medição da redução do tempo de atendimento.
+A aplicação foi preparada para demonstração em ambiente controlado. A integração com a autenticação institucional, o relatório semanal específico e uma interface própria para o Administrador do Sistema não estão implementados na versão desenvolvida. A avaliação em condições reais de funcionamento permanece necessária para verificar a adequação do sistema à rotina do setor e seus efeitos sobre o tempo de atendimento. A implantação permanente na biblioteca ainda não foi demonstrada.

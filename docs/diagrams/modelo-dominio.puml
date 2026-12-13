@@ -1,0 +1,31 @@
+@startuml
+skinparam shadowing false
+hide empty members
+hide circle
+entity "Usuário Django" as U
+entity "Conta de acesso" as A
+entity "Identificador de login" as I
+entity "Computador" as C
+entity "Reserva" as R
+entity "Política de reserva" as P
+entity "Sessão de uso" as S
+entity "Alocação de computador" as L
+entity "Turno" as T
+entity "Ocorrência" as O
+U ||--o| A
+A ||--o{ I
+C ||--o{ R
+P ||--o{ R
+R |o--o| S
+S ||--|{ L
+C ||--o{ L
+T |o--o{ S
+C |o--o{ O
+S |o--o{ O
+L |o--o{ O
+note bottom of A
+  A referência operacional opaca
+  identifica o usuário nos registros.
+  Não é CPF nem matrícula.
+end note
+@enduml
